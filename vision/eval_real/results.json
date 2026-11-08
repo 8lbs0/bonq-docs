@@ -1,0 +1,189 @@
+{
+ "mean_ms_per_image": 39.4642663916119,
+ "overall": {
+  "confirmed only": {
+   "images": 238,
+   "targets": 208,
+   "predictions": 139,
+   "precision": 0.9928057553956835,
+   "recall": 0.6634615384615384,
+   "mAP50": 0.6633663366336634,
+   "mAP50_95": 0.390894219674934,
+   "mean_iou": 0.8218990969672688,
+   "neg_images": 30,
+   "fp_per_neg_image": 0.0
+  },
+  "confirmed + candidates": {
+   "images": 238,
+   "targets": 208,
+   "predictions": 242,
+   "precision": 0.5702479338842975,
+   "recall": 0.6634615384615384,
+   "mAP50": 0.6633663366336634,
+   "mAP50_95": 0.390894219674934,
+   "mean_iou": 0.8218990969672688,
+   "neg_images": 30,
+   "fp_per_neg_image": 0.2
+  }
+ },
+ "by_size": {
+  "25-50 px": {
+   "confirmed only": {
+    "images": 3,
+    "targets": 3,
+    "predictions": 3,
+    "precision": 1.0,
+    "recall": 1.0,
+    "mAP50": 1.0,
+    "mAP50_95": 0.8884488448844884,
+    "mean_iou": 0.9502069007158774,
+    "neg_images": 0,
+    "fp_per_neg_image": NaN
+   },
+   "confirmed + candidates": {
+    "images": 3,
+    "targets": 3,
+    "predictions": 3,
+    "precision": 1.0,
+    "recall": 1.0,
+    "mAP50": 1.0,
+    "mAP50_95": 0.8884488448844884,
+    "mean_iou": 0.9502069007158774,
+    "neg_images": 0,
+    "fp_per_neg_image": NaN
+   }
+  },
+  "50-inf px": {
+   "confirmed only": {
+    "images": 205,
+    "targets": 205,
+    "predictions": 136,
+    "precision": 0.9926470588235294,
+    "recall": 0.6585365853658537,
+    "mAP50": 0.6534653465346535,
+    "mAP50_95": 0.38486051778930547,
+    "mean_iou": 0.819047812439522,
+    "neg_images": 0,
+    "fp_per_neg_image": NaN
+   },
+   "confirmed + candidates": {
+    "images": 205,
+    "targets": 205,
+    "predictions": 233,
+    "precision": 0.5793991416309013,
+    "recall": 0.6585365853658537,
+    "mAP50": 0.6534653465346535,
+    "mAP50_95": 0.38486051778930547,
+    "mean_iou": 0.819047812439522,
+    "neg_images": 0,
+    "fp_per_neg_image": NaN
+   }
+  }
+ },
+ "by_tag": {
+  "backlit": {
+   "confirmed only": {
+    "images": 18,
+    "targets": 18,
+    "predictions": 15,
+    "precision": 1.0,
+    "recall": 0.8333333333333334,
+    "mAP50": 0.8316831683168316,
+    "mAP50_95": 0.5938427056991412,
+    "mean_iou": 0.8397784620725047,
+    "neg_images": 0,
+    "fp_per_neg_image": NaN
+   },
+   "confirmed + candidates": {
+    "images": 18,
+    "targets": 18,
+    "predictions": 16,
+    "precision": 0.9375,
+    "recall": 0.8333333333333334,
+    "mAP50": 0.8316831683168316,
+    "mAP50_95": 0.5938427056991412,
+    "mean_iou": 0.8397784620725047,
+    "neg_images": 0,
+    "fp_per_neg_image": NaN
+   }
+  },
+  "edge_on": {
+   "confirmed only": {
+    "images": 37,
+    "targets": 37,
+    "predictions": 0,
+    "precision": NaN,
+    "recall": 0.0,
+    "mAP50": 0.0,
+    "mAP50_95": 0.0,
+    "mean_iou": NaN,
+    "neg_images": 0,
+    "fp_per_neg_image": NaN
+   },
+   "confirmed + candidates": {
+    "images": 37,
+    "targets": 37,
+    "predictions": 6,
+    "precision": 0.0,
+    "recall": 0.0,
+    "mAP50": 0.0,
+    "mAP50_95": 0.0,
+    "mean_iou": NaN,
+    "neg_images": 0,
+    "fp_per_neg_image": NaN
+   }
+  },
+  "underside": {
+   "confirmed only": {
+    "images": 2,
+    "targets": 2,
+    "predictions": 0,
+    "precision": NaN,
+    "recall": 0.0,
+    "mAP50": 0.0,
+    "mAP50_95": 0.0,
+    "mean_iou": NaN,
+    "neg_images": 0,
+    "fp_per_neg_image": NaN
+   },
+   "confirmed + candidates": {
+    "images": 2,
+    "targets": 2,
+    "predictions": 2,
+    "precision": 0.0,
+    "recall": 0.0,
+    "mAP50": 0.0,
+    "mAP50_95": 0.0,
+    "mean_iou": NaN,
+    "neg_images": 0,
+    "fp_per_neg_image": NaN
+   }
+  },
+  "clean (no tags)": {
+   "confirmed only": {
+    "images": 182,
+    "targets": 152,
+    "predictions": 124,
+    "precision": 0.9919354838709677,
+    "recall": 0.8092105263157895,
+    "mAP50": 0.801980198019802,
+    "mAP50_95": 0.4658524427931954,
+    "mean_iou": 0.8197186865885816,
+    "neg_images": 30,
+    "fp_per_neg_image": 0.0
+   },
+   "confirmed + candidates": {
+    "images": 182,
+    "targets": 152,
+    "predictions": 219,
+    "precision": 0.5616438356164384,
+    "recall": 0.8092105263157895,
+    "mAP50": 0.801980198019802,
+    "mAP50_95": 0.4658524427931954,
+    "mean_iou": 0.8197186865885816,
+    "neg_images": 30,
+    "fp_per_neg_image": 0.2
+   }
+  }
+ }
+}

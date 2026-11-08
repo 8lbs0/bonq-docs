@@ -1,0 +1,8 @@
+﻿ID,Model,Intended use,Key assumptions,Validation evidence,Status
+M-01,Power / endurance model (power_model.py),"Battery, motor and ESC sizing at PDR",Published V2808 / 2807 thrust data; FM·η 0.35; AUW 1.42–1.49 kg; mission flown as 3 km out + 3 km back,Prototype 4 thrust stand; tethered hover current; endurance flight log,"Not validated. Mission profile conflicts with the RFP (3 km is flown as circuits), so re-run before baselining the battery."
+M-02,Mass budget,"MTOW compliance (REQ-02), TWR",Vendor weights; airframe 250 g (ME estimate),"Weigh each part on arrival, then the integrated aircraft",Estimate
+M-03,Camera ground-sampling model,Search altitude and processing resolution (REQ-11),"102° H-FOV, 1 m marker, pinhole model",Prototype 3 at measured altitudes over a real marker,Analytical
+M-04,Electrical current budget,BEC and wiring sizing (DR-05),Pi 5 8–10.5 W under vision load; vendor datasheet currents,Bench power test with the WM150 meter,Estimate
+M-05,Cost model (BOM roll-up),REQ-01 compliance and scoring,"Retail prices checked Oct 12–16, 2026",Receipts in ENOVIA at CDR,Live; re-price at order
+M-06,RF link margin,"Radio selection, 3 km range",Free-space loss; vendor sensitivity figures,"Ground range test, then in-flight LQ/RSSI logs",Analytical
+M-07,ArduPilot SITL,Autonomy and GUIDED-mode software development (R-13),Default copter dynamics,Compare SITL tracks against flight logs; tune after AutoTune,Planned

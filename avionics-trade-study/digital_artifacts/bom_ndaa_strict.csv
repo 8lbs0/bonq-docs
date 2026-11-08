@@ -1,0 +1,21 @@
+﻿RefDes,Item,Manufacturer,Part / variant,Qty,Unit USD,Ext USD,Vendor,URL,Origin,NDAA tier,Compliance evidence,Traces to
+FC,Flight controller + 4-in-1 ESC stack,Triumph Mfg (TBS design),Lucid H7 NDAA FC + Lucid 60A AM32 ESC,1,165.98,165.98,RaceDayQuads / NW Blue,https://www.racedayquads.com/products/triumph-lucid-h7-flight-controller-icm42688-ndaa,USA,A (FC) / B (ESC),Label; request letter,REQ-07 REQ-10 REQ-12 REQ-17 DR-04
+BLDC,Motor,Unusual Machines,UM2807 1300KV,4,49.99,199.96,NW Blue,https://nwblue.com/products/unusual-machines-um2807-1300kv-motor,USA,B,Letter (§848/§817/ASDA),REQ-02 REQ-04 DR-03
+PROP,Propellers (4-pack),Master Airscrew,3MR 7x3.7 3-blade (each),4,4.79,19.16,ReadyMadeRC,https://www.readymaderc.com/products/details/86617-master-airscrew-3mr-series-3-blade-7x3-7-propeller-cw-rev-pusher-black,USA,C,Retailer COO,DR-01 DR-03
+BAT,Flight battery,Upgrade Energy (or equivalent),"6S1P Molicel P45B 4500 mAh, XT60",1,124.99,124.99,ProgressiveRC,https://www.progressiverc.com/products/upgrade-energy-dark-lithium-red-6s-4500mah-li-ion-battery,USA pack / Taiwan cells,B,,REQ-07 DR-01 DR-02
+COM,Companion computer,Raspberry Pi Ltd,Raspberry Pi 5 1 GB,1,45.0,45.0,CanaKit,https://www.canakit.com/raspberry-pi-5-1gb.html,UK,A (arguable),,REQ-08 REQ-10 REQ-11
+COM-C,SBC cooler,various,heatsink with confirmed non-China origin,1,10.0,10.0,TBD,,TBD,C,Distributor COO,DR-05
+COM-S,SBC storage,various,microSD with confirmed origin,1,15.0,15.0,TBD,,TBD,C,Distributor COO,REQ-11
+CAM,Vision camera,FRAMOS,FSM:GO IMX676C 92° HFOV + FPA-A/P22 Pi 5 adapter,1,275.31,275.31,Mouser / FRAMOS,https://framos.com/de/products/fsmgo-with-imx676-sensor-and-92-hfov-lens-27356,Germany,A,Blue (Dec 2025),REQ-11
+CAM-X,Camera cable,FRAMOS,adapter included above,1,0.0,0.0,,,Germany,C,n/a,REQ-11
+BEC1,SBC regulator,Pololu,D36V50F5 5 V 5.5 A,1,39.95,39.95,Pololu,https://www.pololu.com/product/4091,USA,C,Letter (in-house mfg),DR-05
+GPS,GNSS + compass,ARK Electronics,ARK SAM GPS (SAM-M10Q + IIS2MDC),1,75.0,75.0,ARK,https://arkelectron.com/product/ark-sam-gps/,USA,B,Blue (Sep 2026),REQ-07 REQ-12 REQ-19
+GPS-M,GPS mast,any / printed,8–12 cm folding mount,1,7.0,7.0,any,,n/a,C,,REQ-07
+RNG,Downward rangefinder,LightWare,LW20/C,1,289.0,289.0,Acroname,https://acroname.com/store/r428-lw20c-100,South Africa,B,Reseller letter,REQ-05 REQ-08
+SER,Release servo,Hitec,HS-65MG,1,33.0,33.0,GetFPV,https://www.getfpv.com/hitec-hs-65mg-metal-gear-analog-micro-servo.html,Korea / Philippines,C,Retailer COO,REQ-05 REQ-06
+BEC2,Servo regulator,Pololu,"5 V ~3 A regulator (D36V28F5 class), servo + RFD rail",1,16.0,16.0,Pololu,https://www.pololu.com/search?query=D36V28F5,USA,C,Letter (in-house mfg),REQ-05
+RX,RC receiver,Orqa,Ghost Atto 2.4 GHz,1,39.99,39.99,NW Blue,https://nwblue.com/products/orqa-ghost-atto-2-4ghz-receiver,Croatia,A,Label; request letter,REQ-14 REQ-15
+TEL,Telemetry radio (air half of pair),RFDesign,RFD900ux-US (air half of bundle),1,131.2,131.2,IR-LOCK,https://irlock.com/products/rfd900ux-us-modem-bundle-fcc,Australia / Taiwan,A,Letter; FCC 2ADLE-900UX2,REQ-13 REQ-19
+PWR,Power wiring lot,Amass / various / Panasonic,"XT60H, 12 AWG, 50 V 1000 µF caps, 3 A fuses, SH1.0 leads",1,25.0,25.0,various,,mixed,C,,DR-04
+FRM,Airframe materials (ME),student design,foam / PETG / CF rod,1,40.0,40.0,various,,n/a,n/a,,REQ-02 REQ-03
+TOTAL,,,,,,1551.54,,,,,,REQ-01 target 750.00

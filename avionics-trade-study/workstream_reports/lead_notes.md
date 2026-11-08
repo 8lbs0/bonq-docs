@@ -1,0 +1,15 @@
+# Lead notes: diagram / cross-doc findings (risk deck slide 5 electrical view, last updated 9/15/2026)
+- COM (Pi) PWR taken from FC PWR output -> FC BECs (typ 5V 2-3A shared) can't supply Pi 5 (5V up to 5A); need dedicated 5V 5A buck from battery.
+- CAM drawn as UART to COM and to FC, powered from FC. Pi CM3 is MIPI-CSI ribbon to Pi (22-pin on Pi 5), powered by the Pi. No UART, no FC connection possible.
+- SER drawn as UART from COM, powered from COM. Servo = PWM signal; Pi 5V rail powering a servo invites brownout/reset of the Pi. Prefer FC PWM output + BEC.
+- No RC receiver / telemetry radio in the electrical diagram at all (needed: arming, failsafe, manual takeover, GCS).
+- No rangefinder (TF-Luna) in the diagram.
+- GPS shows only UART (TX/RX/PWR/GND); GPS+compass modules also need I2C SDA/SCL for the magnetometer.
+- ESC->FC only 'CTRL' line: add current-sense + ESC telemetry lines, and battery voltage sense.
+- VTX drawn with UART only; there is no video line, and the only camera is the CSI camera (which can't feed an analog VTX).
+- FC/ESC power drawn as dashed pass-through; no PDB/BEC tree, no smoke-stopper/fuse, no low-ESR cap.
+- Planning doc block diagram: Sensor Array -> VTX; 'ESP32 for vision' superseded.
+- Slide 4 diagram (risk_image4): RX antenna drawn feeding GPS1 (likely meant GNSS antenna); TX antenna on VTX.
+- Risk deck R-27 success criterion references 'PixHawk 6C' — FC is MicoAir; update.
+- Prototype 6 relies on "built-in antenna on the FC" for manual control — MicoAir H743 has no built-in receiver (verify); needs RX.
+- Prototype numbering: two "Prototype 6" slides (manual op + payload dropper).

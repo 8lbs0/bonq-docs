@@ -1,0 +1,187 @@
+=== 1. Motor data: hover efficiency at candidate per-motor thrust ===
+V2808-1300 + GF7040-3 (25V)        T= 350 g  P=  97.0 W  3.61 g/W  FM*eta=0.27
+V2808-1300 + GF7040-3 (25V)        T= 400 g  P= 110.4 W  3.62 g/W  FM*eta=0.29
+V2808-1300 + GF7040-3 (25V)        T= 450 g  P= 123.8 W  3.64 g/W  FM*eta=0.30
+V2808-1300 + GF7040-3 (25V)        T= 500 g  P= 137.1 W  3.65 g/W  FM*eta=0.32
+
+V2808-1300 + GF8040-3 (25V)        T= 350 g  P=  84.7 W  4.13 g/W  FM*eta=0.27
+V2808-1300 + GF8040-3 (25V)        T= 400 g  P=  98.5 W  4.06 g/W  FM*eta=0.28
+V2808-1300 + GF8040-3 (25V)        T= 450 g  P= 112.5 W  4.00 g/W  FM*eta=0.29
+V2808-1300 + GF8040-3 (25V)        T= 500 g  P= 126.8 W  3.94 g/W  FM*eta=0.30
+
+TM 2807-1250 + C7.5x4.6x3 (22V)    T= 400 g  P=  69.4 W  5.76 g/W  FM*eta=0.42
+TM 2807-1250 + C7.5x4.6x3 (22V)    T= 450 g  P=  81.4 W  5.53 g/W  FM*eta=0.43
+TM 2807-1250 + C7.5x4.6x3 (22V)    T= 500 g  P=  93.8 W  5.33 g/W  FM*eta=0.44
+
+=== 2. Weight budget ===
+  Airframe (ME est., BOM)                                      250 g
+  Motors 4x ~58 g (2807-class incl. leads)                     232 g
+  Props 4x ~9 g (7040 bi/tri)                                   36 g
+  FC MicoAir743 (9 g) + 60A 4in1 ESC (13.5 g) + stack hw        28 g
+  Low-ESR cap + XT60 pigtail 12AWG                              18 g
+  LR900-F telemetry (8 g) + antenna                             14 g
+  ELRS 2.4 GHz RC receiver + antenna                             4 g
+  GNSS/compass (7-12 g) + mast                                  22 g
+  Pi 5 (46 g) + Active Cooler (~14 g) + 32GB SD                 61 g
+  CM3 Wide (~4 g) + 22-15 pin cable + mount                     10 g
+  TF-Luna lidar                                                  5 g
+  5V 5A buck/BEC for Pi                                         12 g
+  MG90S servo (13.4 g) + release mechanism                      22 g
+  Wiring, connectors, fasteners, straps                         50 g
+  Dry (no battery, no payload)                                 764 g
+
+=== 3. Hover / forward-flight power (rotor electrical, excl. avionics) ===
+m=1.200 kg hover=  234 W (range  195- 282)  V8= 214 V10= 216 V12= 227 V14= 247 V17= 298
+m=1.400 kg hover=  295 W (range  246- 356)  V8= 271 V10= 271 V12= 279 V14= 298 V17= 347
+m=1.600 kg hover=  360 W (range  300- 435)  V8= 334 V10= 331 V12= 337 V14= 354 V17= 401
+m=1.800 kg hover=  430 W (range  358- 519)  V8= 400 V10= 396 V12= 400 V14= 415 V17= 459
+m=2.000 kg hover=  503 W (range  419- 608)  V8= 472 V10= 465 V12= 467 V14= 480 V17= 522
+m=2.268 kg hover=  608 W (range  507- 734)  V8= 573 V10= 565 V12= 564 V14= 574 V17= 613
+
+Specific energy per km vs airspeed (m=1.7 kg, calm, CdA 0.03 / 0.05):
+  V= 6 m/s  P= 375 W  17.97 Wh/km   (CdA .05:  378 W, 18.08 Wh/km)
+  V= 8 m/s  P= 366 W  13.17 Wh/km   (CdA .05:  374 W, 13.42 Wh/km)
+  V=10 m/s  P= 363 W  10.44 Wh/km   (CdA .05:  379 W, 10.88 Wh/km)
+  V=12 m/s  P= 368 W   8.82 Wh/km   (CdA .05:  397 W,  9.50 Wh/km)
+  V=14 m/s  P= 384 W   7.87 Wh/km   (CdA .05:  432 W,  8.84 Wh/km)
+  V=16 m/s  P= 411 W   7.36 Wh/km   (CdA .05:  486 W,  8.66 Wh/km)
+  V=18 m/s  P= 451 W   7.16 Wh/km   (CdA .05:  558 W,  8.81 Wh/km)
+
+=== 4. AUW / TWR per battery ===
+battery                            pack g  AUW g AUW-drop TWR25V TWR21V hoverW hoverA hovThr%
+LiPo 6S 3000 GNB 100C                 418   1409     1182   7.00   5.15    311   13.8      28
+LiPo 6S 3000 CNHL G+Plus 70C          461   1452     1225   6.80   4.99    324   14.4      29
+LiPo 6S 3300 CNHL 40C                 498   1489     1262   6.63   4.87    336   14.9      29
+LiPo 6S 4000 CNHL 40C                 625   1616     1389   6.11   4.49    379   16.8      31
+LiPo 6S 4500 (generic 40-70C)         690   1681     1454   5.87   4.31    401   17.8      31
+Li-ion 6S1P 40T (4.0Ah 35A)           445   1436     1209   6.87   5.05    319   15.0      28
+Li-ion 6S1P P45B (4.5Ah 45A)          430   1421     1194   6.94   5.10    314   14.8      28
+Li-ion 6S1P P50B (5.0Ah 60A)          455   1446     1219   6.82   5.01    322   15.1      29
+Li-ion 6S2P P45B (9.0Ah 90A)          860   1851     1624   5.33   3.92    461   21.7      33
+(dry = 764 g; payload 227 g; MTOW 2268 g)
+
+=== 5. Mission simulations ===
+--- TEAM profile (slide 20 times, realistic power)
+battery                               mAh     Wh SoC_end Vmin/cell   Ipk   t_s
+LiPo 6S 3000 GNB 100C                2320   53.2     23%      3.33    90   650  need>= 3094mAh  <25% RESERVE
+LiPo 6S 3000 CNHL G+Plus 70C         2424   55.5     19%      3.35    90   650  need>= 3232mAh  <25% RESERVE
+LiPo 6S 3300 CNHL 40C                2500   57.3     24%      3.36    80   650  need>= 3333mAh  <25% RESERVE
+LiPo 6S 4000 CNHL 40C                2830   65.0     29%      3.32   100   650  need>= 3774mAh
+LiPo 6S 4500 (generic 40-70C)        2987   68.8     34%      3.37   100   650  need>= 3983mAh
+Li-ion 6S1P 40T (4.0Ah 35A)          2400   53.1     40%      3.22    35   650  need>= 3200mAh
+Li-ion 6S1P P45B (4.5Ah 45A)         2348   52.5     48%      3.17    45   650  need>= 3130mAh
+Li-ion 6S1P P50B (5.0Ah 60A)         2408   54.2     52%      3.09    60   650  need>= 3210mAh
+Li-ion 6S2P P45B (9.0Ah 90A)         3435   78.8     62%      3.23    90   650  need>= 4580mAh
+
+--- DESIGN profile calm (3 km out + 3 km back @12 m/s)
+battery                               mAh     Wh SoC_end Vmin/cell   Ipk   t_s
+LiPo 6S 3000 GNB 100C                2426   55.5     19%      3.37    90   825  need>= 3234mAh  <25% RESERVE
+LiPo 6S 3000 CNHL G+Plus 70C         2529   57.9     16%      3.39    90   825  need>= 3372mAh  <25% RESERVE
+LiPo 6S 3300 CNHL 40C                2603   59.6     21%      3.40    80   825  need>= 3471mAh  <25% RESERVE
+LiPo 6S 4000 CNHL 40C                2934   67.3     27%      3.38   100   825  need>= 3913mAh
+LiPo 6S 4500 (generic 40-70C)        3092   71.2     31%      3.42   100   825  need>= 4122mAh
+Li-ion 6S1P 40T (4.0Ah 35A)          2510   55.4     37%      3.33    35   825  need>= 3346mAh
+Li-ion 6S1P P45B (4.5Ah 45A)         2456   54.9     45%      3.27    45   825  need>= 3274mAh
+Li-ion 6S1P P50B (5.0Ah 60A)         2515   56.6     50%      3.19    60   825  need>= 3353mAh
+Li-ion 6S2P P45B (9.0Ah 90A)         3543   81.3     61%      3.31    90   825  need>= 4725mAh
+
+--- DESIGN profile 5 m/s wind (headwind outbound, 14 m/s air)
+battery                               mAh     Wh SoC_end Vmin/cell   Ipk   t_s
+LiPo 6S 3000 GNB 100C                2580   58.9     14%      3.33    90   815  need>= 3440mAh  <25% RESERVE
+LiPo 6S 3000 CNHL G+Plus 70C         2682   61.1     11%      3.36    90   815  need>= 3576mAh  <25% RESERVE
+LiPo 6S 3300 CNHL 40C                2753   62.8     17%      3.36    80   815  need>= 3671mAh  <25% RESERVE
+LiPo 6S 4000 CNHL 40C                3075   70.4     23%      3.33   100   815  need>= 4100mAh  <25% RESERVE
+LiPo 6S 4500 (generic 40-70C)        3227   74.1     28%      3.38   100   815  need>= 4303mAh
+Li-ion 6S1P 40T (4.0Ah 35A)          2682   58.7     33%      3.23    35   815  need>= 3576mAh
+Li-ion 6S1P P45B (4.5Ah 45A)         2624   58.2     42%      3.19    45   815  need>= 3498mAh
+Li-ion 6S1P P50B (5.0Ah 60A)         2678   59.9     46%      3.11    60   815  need>= 3571mAh
+Li-ion 6S2P P45B (9.0Ah 90A)         3671   83.9     59%      3.25    90   815  need>= 4895mAh
+
+--- DESIGN profile 8 m/s wind (headwind outbound, 16 m/s air)
+battery                               mAh     Wh SoC_end Vmin/cell   Ipk   t_s
+LiPo 6S 3000 GNB 100C                2841   64.4      5%      3.31    90   825  need>= 3788mAh  <25% RESERVE
+LiPo 6S 3000 CNHL G+Plus 70C         2948   66.7      2%      3.33    90   825  need>= 3931mAh  <25% RESERVE
+LiPo 6S 3300 CNHL 40C                3014   68.4      9%      3.34    80   825  need>= 4019mAh  <25% RESERVE
+LiPo 6S 4000 CNHL 40C                3332   75.9     17%      3.31   100   825  need>= 4442mAh  <25% RESERVE
+LiPo 6S 4500 (generic 40-70C)        3482   79.7     23%      3.36   100   825  need>= 4643mAh  <25% RESERVE
+Li-ion 6S1P 40T (4.0Ah 35A)          2975   64.3     26%      3.17    35   825  need>= 3966mAh
+Li-ion 6S1P P45B (4.5Ah 45A)         2908   63.7     35%      3.12    45   825  need>= 3877mAh
+Li-ion 6S1P P50B (5.0Ah 60A)         2956   65.4     41%      3.05    60   825  need>= 3941mAh
+Li-ion 6S2P P45B (9.0Ah 90A)         3935   89.5     56%      3.21    90   825  need>= 5246mAh
+
+Phase breakdown, DESIGN calm, CNHL 3300 40C:
+  Pre-flight on battery (avionics only)          120 s  m=1.489 kg     13 W      17 mAh  SoC after   99%
+  Takeoff + climb to 40 m @ 2.5 m/s               20 s  m=1.489 kg    385 W      87 mAh  SoC after   97%
+  Outbound 3 km @ 12 m/s air (12 gs)             250 s  m=1.489 kg    317 W     932 mAh  SoC after   69%
+  Target search / loiter                          90 s  m=1.489 kg    336 W     368 mAh  SoC after   57%
+  Positioning + drop                              30 s  m=1.489 kg    336 W     124 mAh  SoC after   54%
+  Gust / max-power bursts 100 A                    5 s  m=1.262 kg   100 A     111 mAh  SoC after   50%
+  Return 3 km @ 12 m/s air (12 gs)               250 s  m=1.262 kg    255 W     793 mAh  SoC after   26%
+  Descent 40 m + precision landing                60 s  m=1.262 kg    227 W     171 mAh  SoC after   21%
+
+Phase breakdown, DESIGN calm, 6S1P P45B:
+  Pre-flight on battery (avionics only)          120 s  m=1.421 kg     13 W      17 mAh  SoC after  100%
+  Takeoff + climb to 40 m @ 2.5 m/s               20 s  m=1.421 kg    361 W      84 mAh  SoC after   98%
+  Outbound 3 km @ 12 m/s air (12 gs)             250 s  m=1.421 kg    298 W     889 mAh  SoC after   78%
+  Target search / loiter                          90 s  m=1.421 kg    314 W     352 mAh  SoC after   70%
+  Positioning + drop                              30 s  m=1.421 kg    314 W     119 mAh  SoC after   68%
+  Gust / max-power bursts 100 A                    5 s  m=1.194 kg   45 A (clipped)      62 mAh  SoC after   66%
+  Return 3 km @ 12 m/s air (12 gs)               250 s  m=1.194 kg    238 W     766 mAh  SoC after   49%
+  Descent 40 m + precision landing                60 s  m=1.194 kg    210 W     166 mAh  SoC after   45%
+
+=== 6. Endurance (min) to 20% SoC / loaded-voltage floor ===
+battery                            hover+pl  hover 12m/s+pl  12m/s
+LiPo 6S 3000 GNB 100C                  10.7   13.8     11.2   14.2
+LiPo 6S 3000 CNHL G+Plus 70C           10.2   13.1     10.8   13.5
+LiPo 6S 3300 CNHL 40C                  10.8   13.8     11.5   14.3
+LiPo 6S 4000 CNHL 40C                  11.6   14.5     12.4   15.3
+LiPo 6S 4500 (generic 40-70C)          12.4   15.3     13.2   16.2
+Li-ion 6S1P 40T (4.0Ah 35A)            12.9   16.7     13.7   17.3
+Li-ion 6S1P P45B (4.5Ah 45A)           14.8   19.2     15.7   19.8
+Li-ion 6S1P P50B (5.0Ah 60A)           16.1   20.8     17.1   21.5
+Li-ion 6S2P P45B (9.0Ah 90A)           20.4   24.8     21.9   26.6
+
+=== 7. Peak current, all 4 motors 100% (V2808-1300 / GF7040-3 scaled ~V^2) ===
+LiPo 6S 3000 GNB 100C              full:   139 A @ 21.0 V   30% SoC:   116 A @ 19.1 V   pack limit 90 A
+LiPo 6S 3000 CNHL G+Plus 70C       full:   142 A @ 21.2 V   30% SoC:   118 A @ 19.3 V   pack limit 90 A
+LiPo 6S 3300 CNHL 40C              full:   137 A @ 20.8 V   30% SoC:   114 A @ 19.0 V   pack limit 80 A
+LiPo 6S 4000 CNHL 40C              full:   142 A @ 21.2 V   30% SoC:   118 A @ 19.3 V   pack limit 100 A
+LiPo 6S 4500 (generic 40-70C)      full:   145 A @ 21.4 V   30% SoC:   120 A @ 19.5 V   pack limit 110 A
+Li-ion 6S1P 40T (4.0Ah 35A)        full:    99 A @ 17.7 V   30% SoC:    75 A @ 15.4 V   pack limit 35 A
+Li-ion 6S1P P45B (4.5Ah 45A)       full:   101 A @ 17.8 V   30% SoC:    76 A @ 15.5 V   pack limit 45 A
+Li-ion 6S1P P50B (5.0Ah 60A)       full:   105 A @ 18.2 V   30% SoC:    79 A @ 15.8 V   pack limit 60 A
+Li-ion 6S2P P45B (9.0Ah 90A)       full:   127 A @ 20.0 V   30% SoC:    94 A @ 17.2 V   pack limit 90 A
+
+Per-motor 100% current vs 60 A ESC channel:
+  V2808-1300 GF7040-3         47.4 A  -> margin on 60 A: 1.27x, on 55 A: 1.16x, on 50 A: 1.05x
+  V2808-1300 GF8040-3         61.0 A  -> margin on 60 A: 0.98x, on 55 A: 0.90x, on 50 A: 0.82x
+  V2808-1500 GF7040-3         66.1 A  -> margin on 60 A: 0.91x, on 55 A: 0.83x, on 50 A: 0.76x
+  TM2807-1250 C7.5-3 @22V     44.3 A  -> margin on 60 A: 1.35x, on 55 A: 1.24x, on 50 A: 1.13x
+
+=== 8. Team table re-check ===
+  cruise   297.4 W / 22.2 V =   13.4 A
+  climb   1221.0 W / 22.2 V =   55.0 A
+  maxp    2650.0 W / 22.2 V =  119.4 A
+  A*s = 10488  -> 2913 mAh; /0.8 usable = 3642 mAh; /0.75 (25% reserve) = 3884 mAh
+  Cmin team = 120/3.5 = 34.3C
+
+=== 9. Wire / connector loss ===
+  10 AWG 15cm pigtail:  25 A -> drop  0.02 V, loss   0.6 W
+  10 AWG 15cm pigtail:  60 A -> drop  0.06 V, loss   3.5 W
+  10 AWG 15cm pigtail: 100 A -> drop  0.10 V, loss   9.8 W
+  10 AWG 15cm pigtail: 150 A -> drop  0.15 V, loss  22.1 W
+  12 AWG 15cm pigtail:  25 A -> drop  0.04 V, loss   1.0 W
+  12 AWG 15cm pigtail:  60 A -> drop  0.09 V, loss   5.6 W
+  12 AWG 15cm pigtail: 100 A -> drop  0.16 V, loss  15.6 W
+  12 AWG 15cm pigtail: 150 A -> drop  0.23 V, loss  35.2 W
+  14 AWG 15cm pigtail:  25 A -> drop  0.06 V, loss   1.6 W
+  14 AWG 15cm pigtail:  60 A -> drop  0.15 V, loss   9.0 W
+  14 AWG 15cm pigtail: 100 A -> drop  0.25 V, loss  24.9 W
+  14 AWG 15cm pigtail: 150 A -> drop  0.37 V, loss  56.0 W
+
+=== 10. Sensitivity: DESIGN calm + 5 m/s wind, SoC at touchdown ===
+  baseline                       LiPo 6S 3300 CNHL 40C:  21%/ 17% | LiPo 6S 4000 CNHL 40C:  27%/ 23% | Li-ion 6S1P P45B (4.5A:  45%/ 42% | Li-ion 6S2P P45B (9.0A:  61%/ 59%
+  airframe +150 g                LiPo 6S 3300 CNHL 40C:   9%/  5% | LiPo 6S 4000 CNHL 40C:  16%/ 13% | Li-ion 6S1P P45B (4.5A:  36%/ 32% | Li-ion 6S2P P45B (9.0A:  55%/ 54%
+  pessimistic prop (FM*eta .29)  LiPo 6S 3300 CNHL 40C:   4%/ -2% | LiPo 6S 4000 CNHL 40C:  11%/  6% | Li-ion 6S1P P45B (4.5A:  33%/ 28% | Li-ion 6S2P P45B (9.0A:  51%/ 50%
+  optimistic prop (.42)          LiPo 6S 3300 CNHL 40C:  35%/ 31% | LiPo 6S 4000 CNHL 40C:  39%/ 36% | Li-ion 6S1P P45B (4.5A:  55%/ 52% | Li-ion 6S2P P45B (9.0A:  68%/ 67%
+  +150 g AND .29                 LiPo 6S 3300 CNHL 40C: -13%/-19% | LiPo 6S 4000 CNHL 40C:  -3%/ -8% | Li-ion 6S1P P45B (4.5A:  20%/ 16% | Li-ion 6S2P P45B (9.0A:  45%/ 43%

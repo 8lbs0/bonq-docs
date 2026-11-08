@@ -1,0 +1,19 @@
+﻿ID,From,To,Type,Connector / medium,Signal / parameters,Status
+ICD-01,Battery,ESC battery pads,Power,"XT60H, 12 AWG ≤15 cm",18.0–25.2 V; ≤90 A (LiPo) / 45 A (Li-ion) via MOT_BAT_CURR_MAX,Defined
+ICD-02,ESC,FC,Power + data,SH1.0-8P supplied harness,"VBAT, GND, Curr (analog), TX telem → RX7, M1–M4 DShot600 bidir",Defined
+ICD-03,ESC,Motors ×4,Power,"Solder pads, 3-phase",≤47 A each at 100%; motor N → pad N,Defined
+ICD-04,ESC pads,BEC12S-PRO → Pi 5,Power,20 AWG + 3 A fuse; USB-C pigtail,"In 9–55 V; out 5.2 V, 2–2.5 A typ; PSU_MAX_CURRENT=5000",Defined
+ICD-05,ESC pads,Micro BEC → servo,Power,20 AWG + 3 A fuse,5 V; ≤0.7 A stall,Defined
+ICD-06,Pi 5,FC UART1,Data,Header pins 6/8/10 → SH1.0-4P (5 V open),"MAVLink2, 921600 8N1, 3.3 V",Defined; verify /dev/ttyAMA0
+ICD-07,Camera,Pi 5 CAM/DISP,Data,"CSI-2, 22-to-15-pin ribbon","2304×1296 mode, processed 1280×720",Defined
+ICD-08,GPS,FC UART3 + I2C1,Data + 5 V,SH1.0-6P supplied,UBX 230400; compass on I2C,Verify MG-902 pin order
+ICD-09,TF-Luna,FC UART5,Data + 5 V,1.25 mm 6P → SH1.0-4P adapter,Benewake serial 115200; pin 5 open,Adapter to build
+ICD-10,ELRS RX,FC UART6,Data + 5 V,Pads → SH1.0-4P,"CRSF 420 kbaud, TX/RX crossed",Defined
+ICD-11,SiK air,FC UART4,Data + 5 V,GH-6P → SH1.0-4P adapter,MAVLink 57600; no flow control,Verify pin 1
+ICD-12,FC M9,Servo,Data,SH1.0-8P pigtail (M9 + GND only),PWM 50 Hz; GRIP_NEUTRAL = GRIP_GRAB,Pigtail to build
+ICD-13,RadioMaster Pocket,ELRS RX,RF,2.4 GHz,ELRS RC + link stats; binding phrase,Defined
+ICD-14,SiK ground,SiK air,RF,915 MHz FHSS,MAVLink telemetry; FS_GCS_ENABLE failsafe,Defined
+ICD-15,SiK ground,Laptop GCS,Data,USB,Mission Planner / QGC,Defined
+ICD-16,Pi 5 Wi-Fi,Laptop,RF (bench only),2.4/5 GHz Wi-Fi,mavlink-router UDP 14550; disabled in flight,Defined
+ICD-17,FC/ESC stack,Airframe (ME),Mechanical,"30.5×30.5 M3, silicone grommets",Vibration isolation; airflow over ESC,ME to define
+ICD-18,"GPS mast, camera, rangefinder, antennas",Airframe (ME),Mechanical,Mounts,"GPS 10–15 cm from 6S wiring; camera soft-mounted, nadir; rangefinder clear view down; ELRS antennas 90° apart",ME to define

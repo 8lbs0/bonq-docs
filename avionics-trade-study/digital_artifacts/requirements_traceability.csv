@@ -1,0 +1,26 @@
+﻿Req ID,Requirement,Source,Functions,Logical subsystem,Components (RefDes),Verification method,Verification artifact
+REQ-01,Unit cost under $750 (BOM with sourced receipts at CDR),RFP Cost,all,all,All BOM lines,Analysis + Inspection,BOM roll-up §11; receipts in ENOVIA
+REQ-02,Max takeoff weight 2.27 kg including payload,RFP Size and Weight,"F1, F10","Propulsion, Power, Airframe","BLDC, PROP, BAT, FRM",Analysis + Test,Mass budget M-02; weigh at integration
+REQ-03,"Hand-portable by one person, no transport GSE",RFP Size and Weight,—,—,Non-avionics (ME / operations),Inspection,Airframe review (ME)
+REQ-04,Carry the 227 g standard payload block,RFP Payload,"F1, F6","Propulsion, Payload","BLDC, ESC, SER",Test,Prototype 7 hover with payload
+REQ-05,Release the payload in flight,RFP Payload,F6,Payload,"SER, FC (gripper on M9), COM (DO_GRIPPER)",Test,Prototype 8 payload release
+REQ-06,Carry the payload to terminal impact,RFP Payload,"F1, F6","Propulsion, Payload","SER (hold), BLDC",Demonstration,Flyoff rehearsal
+REQ-07,"Autonomous navigation, 3 km total over a multi-waypoint course",RFP Mission / Range,"F2, F3, F11",Guidance,"FC, GPS, BAT",Test,"SITL, then flight tests of increasing length"
+REQ-08,"Precision payload delivery onto marker, then return to base",RFP Mission,"F3, F4, F5, F6","Guidance, Payload","COM, CAM, RNG, SER, FC",Test,"Prototypes 3 + 8, full-profile rehearsal"
+REQ-09,One-way terminal impact on the scored ground marker,RFP Mission,"F3, F4",Guidance,"COM, CAM, FC",Demonstration,Flyoff rehearsal
+REQ-10,Fully autonomous from launch; no manual piloting in scored events,RFP Mission,"F2, F3, F4",Guidance,"FC, COM",Demonstration,Full-profile rehearsal
+REQ-11,Find a high-contrast marker within 50–100 m of a given coordinate,RFP Mission / Flyoff,F4,Guidance (vision),"CAM, COM",Test,"Prototype 3 camera interpretation, M-03"
+REQ-12,Programmable geofence with RTH or motor kill on breach,RFP Safety,F9,Guidance,"FC (fence), GPS",Test,Low-altitude geofence tests
+REQ-13,Failsafe on loss of telemetry link,RFP Safety,"F8, F9","Comms, Guidance","TEL, FC (FS_GCS_ENABLE)",Test,Bench + flight link-loss test
+REQ-14,AMA safety requirements at all flight events,RFP Safety,"F7, F9",Comms,"RX, TX, smoke stopper, LiPo bags",Inspection,Pre-flyoff checklist sign-off
+REQ-15,Arming requires deliberate human action,RFP Safety,F7,Comms,"RX, TX (arm switch)",Demonstration,Arming switch check
+REQ-16,FAA Part 107 or recreational rules; no flight over people,RFP Regulatory,—,—,Non-avionics (ME / operations),Inspection,Operations plan
+REQ-17,"COTS autopilot, ArduPilot-compatible or equivalent",RFP Design Guidelines,F2,Guidance,FC (ArduCopter 4.7.1),Inspection,Part selection §06
+REQ-18,Launch with no external infrastructure,RFP Design Guidelines,—,—,Non-avionics (ME / operations),Demonstration,VTOL takeoff
+REQ-19,GPS telemetry log verifies the full flight path,RFP Flyoff,F11,Guidance,"FC (dataflash), TEL",Inspection,ArduPilot dataflash + telemetry log
+DR-01,Endurance ≥15 min (team goal),Planning doc,"F1, F10",Power,"BAT, BLDC, PROP",Analysis + Test,M-01; endurance flight
+DR-02,Landing reserve ≥25% after the payload-delivery profile,Derived from REQ-08,F10,Power,BAT,Analysis + Test,M-01; rehearsal log
+DR-03,Thrust-to-weight ≥2:1 at MTOW,Planning doc,F1,Propulsion,"BLDC, PROP, ESC",Analysis + Test,M-01; Prototype 4 thrust stand
+DR-04,ESC continuous rating ≥1.2× motor full-throttle current,Derived from DR-03,F1,Propulsion,ESC,Analysis,§07 ESC margin table
+DR-05,Companion computer on its own regulator (FC rail isolated),Derived from R-26,F10,Power,"BEC1, COM",Inspection,Power ICD-04
+DR-06,Component origin to FY20 NDAA §848 (pending sponsor confirmation),Sponsor ask (unconfirmed),—,—,Non-avionics (ME / operations),Inspection,§12 compliance matrix

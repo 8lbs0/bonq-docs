@@ -186,6 +186,8 @@ Not needed: stream-rate params (`SRn_*`) - autonomy requests its streams with `S
 
 ## Operator page (map GUI)
 
+Step-by-step field use, written for the operator and pilot: [`operator/OPERATOR_GUIDE.md`](../operator/OPERATOR_GUIDE.md).
+
 `http://<pi>:8081/?token=<token>` during a flight, `http://localhost:8081/` with the simulator
 (`bonq-auto sim missions/sim_payload.yaml`, then press **Start mission**). On the Pi the token is
 `BONQ_TOKEN` in `/etc/default/bonq-autonomy` (made by `scripts/setup_pi.sh`); a bare `bonq-auto run`

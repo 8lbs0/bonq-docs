@@ -45,6 +45,7 @@ buttons, a live map and the aircraft's status.
 | **Abort (RTL)** | while flying | Return to launch: the FC climbs to its return height, flies home and lands. Before takeoff it just cancels. |
 | **Land now** | while flying, also after a pilot takeover | Lands straight down where it is. Before takeoff it just cancels. |
 | **Reset** | state DONE | Gets ready for the next mission (back to IDLE). |
+| **Edit mission** | any time; saving only on the ground | Opens the mission editor: enter the day's coordinates (§4). |
 
 ### Automatic safety reactions (nobody has to press anything)
 
@@ -104,10 +105,27 @@ buttons, a live map and the aircraft's status.
    - **Vision** (payload/strike only) is green: under 1 s old.
    - The map shows your geofence and route where you expect them.
 
-**Competition coordinates handed out on the day:** edit the mission file on the Pi, run
-`bonq-auto check <file>` until it says `OK`, then restart the mission software with
-`sudo systemctl restart bonq-autonomy`. **Only restart it while the aircraft is on the ground.** It
-reads the mission file when it starts, so a restart is what loads the new coordinates.
+### Competition coordinates handed out on the day
+
+1. On the operator page press **Edit mission**. The form shows the loaded mission.
+2. Type or paste the coordinates, **one point per line**: the geofence corners, the waypoints in
+   order, and the search centre (the target's approximate position). Any of these formats works:
+   - `32.781349, -117.068395` (decimal degrees; minus = south / west)
+   - `32°46'52.9"N 117°04'06.2"W` (degrees, minutes, seconds)
+   - `N32 46.881 W117 04.104` (degrees and decimal minutes)
+3. Check the numbers below (altitudes, speed, camera pitch) and the mission type.
+4. The new mission is drawn on the map **in purple** over the current one, and every check runs as
+   you type. Anything wrong is listed under the form in red, for example
+   `line 3: can't read ... as a coordinate` or `search point ... is outside the fence`.
+5. When it says **Passes every check**, look at the purple shapes: is the fence where the field is,
+   and are the waypoints in the right order? Then press **Save & load**.
+
+Save & load only works **on the ground** (IDLE or DONE) and only when every check passes. It saves
+the mission file on the Pi and keeps the previous one in `missions/.mission-backups/`, so a restart
+flies the same mission. **Close** throws the draft away.
+
+Without the page: edit the mission file on the Pi, run `bonq-auto check <file>` until it says `OK`,
+then `sudo systemctl restart bonq-autonomy` (only with the aircraft on the ground).
 
 ---
 
@@ -250,6 +268,7 @@ by accident.
 | Vision says "no frames yet" | `sudo systemctl status bonq-vision`; the camera picture at http://bonq.local:8080 |
 | GPS never reaches fix 3 | Outdoors, clear sky, give it a few minutes after power-up. |
 | `bonq.local` doesn't resolve | Use the Pi's IP address (from the router, or `hostname -I` on the Pi). |
+| **Save & load** is greyed out | Hover over it. Either a check fails (listed in red under the form) or the aircraft isn't on the ground (IDLE or DONE). |
 | You need help from the developers | Send them the flight log from `~/bonq-autonomy/data/flights/` and the output of `journalctl -u bonq-autonomy --since "1 hour ago"`. |
 
 ---
@@ -271,7 +290,7 @@ by accident.
 OPERATOR PAGE   http://bonq.local:8081/?token=<token>     camera: http://bonq.local:8080
 TOKEN           sudo cat /etc/default/bonq-autonomy
 START SOFTWARE  sudo systemctl start bonq-vision bonq-autonomy
-NEW MISSION     edit file -> bonq-auto check <file> -> sudo systemctl restart bonq-autonomy  (on the ground!)
+NEW MISSION     operator page: Edit mission -> type coordinates -> Passes every check -> Save & load (on the ground)
 LIVE LOG        journalctl -u bonq-autonomy -f
 FLIGHT LOGS     ~/bonq-autonomy/data/flights/
 SHUT DOWN       sudo systemctl stop bonq-autonomy bonq-vision ; sudo poweroff

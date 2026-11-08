@@ -207,6 +207,14 @@ or start missions another way (RC switch / GCS command over the SiK link) - not 
   current state's detail, the payload / strike result, and the transition history.
 - Simulator only: the true target and decoys in red, estimate-vs-truth error, and fault buttons
   (GPS glitch, battery 20%, drop the FC link, pilot takes over, camera off, respawn at home).
+- **Mission editor** (Edit mission): the competition-day fields (mission type, fence corners,
+  waypoints, search centre, altitudes, speed, camera pitch) as a form; coordinates one per line as
+  decimal degrees, deg-min-sec or deg-decimal-min (`bonq_autonomy/mission_edit.py`). The draft is
+  checked with `Mission.problems()` as you type and drawn in purple. Save & load needs the token, a
+  clean check and the ground (IDLE / DONE, disarmed); the mission is swapped between ticks, and
+  `bonq-auto run` writes the mission file (the old one goes to `missions/.mission-backups/`), so a
+  restart flies the same mission. `bonq-auto sim` loads without writing. Everything else in the
+  mission file is kept.
 
 ## Simulator
 

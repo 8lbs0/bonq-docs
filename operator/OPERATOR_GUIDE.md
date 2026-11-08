@@ -79,6 +79,13 @@ buttons, a live map and the aircraft's status.
 5. Put the mission file on the Pi (copy or `git push`), at the path the service was set up with.
    To see that path: `systemctl cat bonq-autonomy` on the Pi (the file after `bonq-auto run`). To
    use a different file, run `./scripts/setup_pi.sh missions/<file>.yaml` in `~/bonq-autonomy` once.
+6. **Download an aerial photo of the field** (needs internet, so do it before you go):
+   `bonq-auto basemap --mission missions/<your file>.yaml` saves it in `data/maps/`. Copy it to the
+   Pi: `scp data/maps/<your file>.* lb@bonq.local:~/bonq-autonomy/data/maps/`. The operator page then
+   shows it under the map by itself. It covers the mission's fence plus 100 m; if you only know
+   roughly where the field is, use `--bounds SOUTH,WEST,NORTH,EAST` instead. The photos are US
+   government aerial imagery (USGS NAIP), so this works for fields in the US only. They're usually
+   accurate to a few metres: good for seeing the fence on the field, not for placing a target.
 
 ---
 
@@ -117,6 +124,9 @@ buttons, a live map and the aircraft's status.
 4. The new mission is drawn on the map **in purple** over the current one, and every check runs as
    you type. Anything wrong is listed under the form in red, for example
    `line 3: can't read ... as a coordinate` or `search point ... is outside the fence`.
+   With an aerial photo of the field you can also **click the map** to add a point, for example a
+   fence corner at the edge of the field: it goes into the box you last clicked in (the line above
+   the formats says which). A drag moves the map without adding anything.
 5. When it says **Passes every check**, look at the purple shapes: is the fence where the field is,
    and are the waypoints in the right order? Then press **Save & load**.
 
@@ -268,6 +278,7 @@ by accident.
 | Vision says "no frames yet" | `sudo systemctl status bonq-vision`; the camera picture at http://bonq.local:8080 |
 | GPS never reaches fix 3 | Outdoors, clear sky, give it a few minutes after power-up. |
 | `bonq.local` doesn't resolve | Use the Pi's IP address (from the router, or `hostname -I` on the Pi). |
+| No aerial photo on the map | Is a photo for this field in `~/bonq-autonomy/data/maps/` on the Pi (§3, step 6)? It must cover the mission's fence. The **Imagery** button above the map switches it between dim, bright and off. |
 | **Save & load** is greyed out | Hover over it. Either a check fails (listed in red under the form) or the aircraft isn't on the ground (IDLE or DONE). |
 | You need help from the developers | Send them the flight log from `~/bonq-autonomy/data/flights/` and the output of `journalctl -u bonq-autonomy --since "1 hour ago"`. |
 

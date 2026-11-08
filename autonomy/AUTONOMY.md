@@ -198,7 +198,10 @@ Still to decide (CONOPS): the ICD plans Pi Wi-Fi **off** in flight (2.4 GHz next
 but this page needs Wi-Fi. Either keep Wi-Fi on at the field (check ELRS link quality with it on),
 or start missions another way (RC switch / GCS command over the SiK link) - not built yet.
 
-- Map in local metres around home, no map tiles (works offline at the field): geofence, route,
+- Optional aerial photo underneath (`bonq-auto basemap`, USGS NAIP, downloaded before the trip into
+  `data/maps/`; the page picks the one covering the mission, **Imagery** = dim / bright / off).
+  No internet is needed at the field. In the mission editor a click on the map adds that point.
+- Map in local metres around home, no online map tiles (works offline at the field): geofence, route,
   search points (the active one highlighted), the aircraft with its trail, the camera's ground
   footprint, every sighting placed on the ground (green = confirmed circle, amber = small red blob,
   fading with age), the TARGET_ID estimate, ruled-out spots and the locked target.

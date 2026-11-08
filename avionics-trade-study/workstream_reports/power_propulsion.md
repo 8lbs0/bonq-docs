@@ -1,7 +1,7 @@
 # Power, propulsion and battery: independent check and sizing recommendation
 
 Team 13 "BONQ". Workstream: propulsion / power / battery. Date: 2026-10-12.
-Model script: `power_model.py` (run `python -I power_model.py`). The full output is in `scripts/power_model_output.txt`, and the extra checks are in `scripts/extra.py`.
+Model script: `power_model.py` in this folder (run `python -I power_model.py`). The full output is in `power_model_output.txt`. The extra checks were in `scripts/extra.py`, which is not in this repository.
 
 ---
 

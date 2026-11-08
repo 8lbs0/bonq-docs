@@ -155,10 +155,40 @@ html{scroll-behavior:smooth}
 
 <main>
 <header class="doc">
-  <div class="eyebrow"><span>TEAM 13 · BONQ · ECE AVIONICS</span><span>REV C · 2026-10-16</span><span>SUPERSEDES BOM DRAFT REV A (OCT 8)</span></div>
+  <div class="eyebrow"><span>TEAM 13 · BONQ · ECE AVIONICS</span><span>REV D · 2026-11-08</span><span>SUPERSEDES BOM DRAFT REV A (OCT 8)</span></div>
   <h1>BONQ Avionics Trade Study &amp; Compatibility Review</h1>
   <p class="lede">A pre-order check of every part on the Avionics Decisions sheet against the BOM draft, the trade study slides, the risk deck and vendor documentation. Each subsystem was researched separately, then cross-checked for electrical, protocol, mechanical and firmware compatibility. Prices and stock were checked on October 12, 2026. Anything that could not be confirmed from a primary source is marked <span class="chip change">VERIFY</span>.</p>
 </header>
+
+<div class="note" id="rev-d">
+<p><strong>Rev D status (2026-11-08).</strong> This revision corrects what the 2026-11-06 project audit (<span class="mono">AUDIT_2026-11-06.md</span>, section 7) found wrong on this page, where the right answer could be settled from the workstream reports, the CSVs, the power model or the FC parameter file. It makes no design or purchasing decisions; those are listed under "Open" below. Prices were not re-checked.</p>
+<p><strong>The FC parameters now live in <span class="mono">bonq-autonomy/params/bonq_fc.param</span>.</strong> That file is the source of truth, and the autonomy repo's tests check it against the code. §14 is a summary of it; where they differ, the file wins. <span class="mono">digital_artifacts/bonq_starter_lipo.param</span> is kept only as the Rev C record.</p>
+<p><strong>Corrected in Rev D</strong></p>
+<ul>
+  <li><strong>§14 parameters</strong> now match <span class="mono">bonq_fc.param</span>: <code>RNGFND1_TYPE 20</code> (Benewake-Serial; 27 is the TF03) and <code>RNGFND1_MAX 8</code>; battery failsafe actions <code>BATT_FS_LOW_ACT 2</code> (RTL) and <code>BATT_FS_CRT_ACT 1</code> (Land), which Rev C left at the default 0 (warning only); <code>BATT_CAPACITY</code>, <code>BATT_ARM_VOLT</code> and <code>BATT_CRT_MAH</code>; gripper PWMs <code>GRIP_GRAB 1100</code>, <code>GRIP_RELEASE 1900</code>, <code>GRIP_NEUTRAL 1100</code> on <code>SERVO9_FUNCTION 28</code>; <code>BRD_SER1_RTSCTS 0</code>; <code>RC_OPTIONS 8224</code> (ELRS at 420 kbaud); the flight-mode switch on channel 6 (<code>FLTMODE_CH 6</code>, because ELRS sends channel 5 as a 2-position switch); the motor emergency stop <code>RC7_OPTION 31</code>; and the RC-loss failsafe <code>FS_THR_ENABLE 1</code>.</li>
+  <li><strong>§05 port map:</strong> the TF-Luna uses <code>RNGFND1_TYPE=20</code>, the Pi port has <code>BRD_SER1_RTSCTS=0</code>, and the ELRS port has <code>RC_OPTIONS=8224</code>.</li>
+  <li><strong>§07:</strong> the Li-ion voltage thresholds are in §14, not §12 (H11). The "about 4.3:1" thrust-to-weight at MTOW is now labelled as the uncapped bench figure (see H3 below).</li>
+  <li><strong>§11:</strong> the Phase 1 total is recomputed from its own lines: about $960, or about $1,330 with the test-only FPV set that Rev C's "about $950" left out. The program total now says it leaves out the FPV set (H9). Phase 2 ($216.87) and the flight-article roll-up ($668.18) add up.</li>
+  <li><strong>File paths (H11):</strong> §13 and §17 point to <span class="mono">digital_artifacts/</span> and <span class="mono">workstream_reports/</span> next to this page instead of <span class="mono">Documents\BONQ_Avionics_Trade_Study\…</span>; <span class="mono">power_propulsion.md</span> no longer points at local working folders. The §13 artifact index points the FC parameters at <span class="mono">bonq_fc.param</span>, the export note says the data script isn't in the repository, and the footer date is updated.</li>
+</ul>
+<p><strong>Open: for the team to decide or check</strong></p>
+<ul>
+  <li><span class="chip change">H1</span> <strong>Which BOM is real.</strong> The prototype BOM (what has been ordered) differs from this page on the stack (55A vs 70A), battery (Lumenier 3500 mAh LiPo vs P45B Li-ion), telemetry (LR24 2.4 GHz vs SiK 915 MHz), receiver (XR1 vs RP3) and props (7x4x3 tri-blade vs 7x4.5x2), lacks the servo, servo BEC, camera cable, cooler and wiring, and its ISDT 608PD charger can't charge Li-ion. Freeze one BOM; note that <span class="mono">bonq_fc.param</span> is set for a 6S 3500 mAh LiPo, not the 3300 dev packs in §11.</li>
+  <li><span class="chip change">H2 · H5</span> <strong>ESC margin and props.</strong> The PAR cites the 55A ESC (1.16× margin, below DR-04's 1.2×) and the LiPo's "420 A continuous" (3.5 Ah × 120C, a burst figure). Every ESC margin on this page uses a T-Motor V2808 on a 7040 prop, not the BOM's EMAX 2807 on 7x4.5x2 or the prototype BOM's 7x4x3 tri-blade, and FM·η 0.35 is optimistic for 7-inch (the model's own thrust data gives 0.27–0.32).</li>
+  <li><span class="chip change">H3</span> <strong>Thrust-to-weight.</strong> Capped at the P45B's 45 A, the audit puts thrust-to-weight at MTOW at about 1.25:1, which fails DR-03 (≥2:1). A Rev D check with the power model's own V2808 thrust data gives about 1.2–1.5:1 depending on state of charge, so the conclusion holds but the exact figure is left to a re-run of M-01 with a current-capped thrust-to-weight.</li>
+  <li><span class="chip change">H4</span> <strong>Mission profile for battery sizing.</strong> The "battery undersized" conclusion and every reserve figure here come from a 3 km out-and-back profile, which M-01 itself says conflicts with the RFP (3 km of circuits plus drop and return, a 1 km Terminal Strike, 200–300 m qualification legs). Re-run M-01 with the RFP profile before buying flyoff packs.</li>
+  <li><span class="chip change">H6</span> <strong>Endurance metric.</strong> DR-01 (≥15 min) is computed to 20% state of charge, giving 14.8 min on the P45B, while DR-02 uses a 25% floor. Define the metric once.</li>
+  <li><span class="chip change">H7</span> <strong>Traceability gaps.</strong> The matrix in §13 misses parts of the brief: circuits before the drop, 1 km of circuits before the strike, the qualification waypoint, lap and recovery rules, coordinates given 30 min before the run, the 1/3/5 m scoring rings, a student-designed airframe and release, makerspace manufacturability and deployment time. Both NDAA builds ($1,077.75 and $1,551.54) exceed the $750 target.</li>
+  <li><span class="chip change">H8</span> <strong>PAR wording.</strong> The PAR says qualification flies "with 0.5 lb payload" (the brief's qualification has none), "900 MHz per competition requirements", "15 km range" and "&lt; 4.5 lb", and powers the servo from the Pi's 5 V pins, where the design uses a separate BEC.</li>
+  <li><span class="chip change">H9</span> <strong>Receiver.</strong> §11 buys two RadioMaster RP4TD at $33.99, but the flight-article roll-up, §12 and <span class="mono">bom_standard.csv</span> use one RP3 V2 at $31.99, and <span class="mono">radio_links.md</span> still names the LR900-F. Pick one and update the roll-up, the CSV and the report together.</li>
+  <li><span class="chip change">H10</span> <strong>NDAA evidence.</strong> §12 marks the battery evidence "Letter", but the CSVs leave it blank and no letter exists; the Pi 5's classification differs between §12 and <span class="mono">ndaa/compute_sensors.md</span>; and the strict build's cooler and microSD lines (COM-C, COM-S) have placeholder prices. Get the sponsor's NDAA position (DR-06) in writing first.</li>
+  <li><span class="chip change">H11</span> <strong>Missing sources and stale prices.</strong> The data script that generated the tables and CSVs, <span class="mono">extra.py</span>, and the team's source documents (Avionics Decisions, BOM rev A, slides, risk deck, planning doc) aren't in this repository. Prices date from October 12–16 and need re-checking before any order.</li>
+  <li><span class="chip change">H12</span> <strong>Names and totals.</strong> The team name appears as BONQ, Bonk and BONK across the documents (<span class="mono">power_model.py</span> says BONK). The prototype BOM's E2 total ($754.76) includes ground gear.</li>
+  <li><span class="chip fix">SERIAL7</span> <strong>OSD port conflict (found in Rev D).</strong> <span class="mono">bonq_fc.param</span> sets <code>SERIAL7_PROTOCOL 42</code> (DisplayPort) with <code>OSD_TYPE 5</code>, but on this board UART7 is the receive-only ESC telemetry input in the ESC harness, and the DJI connector carries UART2, which defaults to DisplayPort (§05, §08, <span class="mono">fc_esc.md</span>). §05 and §08 are unchanged; check on the bench, and if the board documentation is right, the param file should go back to <code>SERIAL7_PROTOCOL 16</code>.</li>
+  <li><span class="chip change">REQ-15 · I6 · I7</span> <strong>Arming and the operator link.</strong> <span class="mono">bonq_fc.param</span> has no RC arm switch (autonomy arms over MAVLink), while REQ-15 here calls for a transmitter arm switch. ICD-16 and §09 plan mavlink-router with Pi Wi-Fi off in flight, but the autonomy code opens <span class="mono">/dev/ttyAMA0</span> directly and its operator page uses Wi-Fi; the audit lists both as team decisions.</li>
+  <li><span class="chip change">S5</span> <strong>Camera mount angle.</strong> ICD-18 says the camera is nadir, but the mount angle isn't frozen or measured yet, and the autonomy missions now refuse to fly without the measured value.</li>
+</ul>
+</div>
 
 <section id="summary">
 <h2><span class="n">01</span>Bottom line</h2>
@@ -240,13 +270,13 @@ html{scroll-behavior:smooth}
 <div class="tbl"><table>
 <thead><tr><th>Port</th><th>Device</th><th>ArduPilot settings</th><th>Notes</th></tr></thead>
 <tbody>
-<tr><td class="mono">SERIAL1</td><td>Raspberry Pi 5</td><td class="mono">PROTOCOL=2, BAUD=921</td><td>TX/RX/GND only. Never join the FC 5 V to the Pi. Both sides are 3.3 V logic.</td></tr>
+<tr><td class="mono">SERIAL1</td><td>Raspberry Pi 5</td><td class="mono">PROTOCOL=2, BAUD=921, BRD_SER1_RTSCTS=0</td><td>TX/RX/GND only, so flow control is off. Never join the FC 5 V to the Pi. Both sides are 3.3 V logic.</td></tr>
 <tr><td class="mono">SERIAL2</td><td>DJI O4 OSD (test only)</td><td class="mono">PROTOCOL=42, OSD_TYPE=5</td><td>On the DJI connector, which carries 12 V on pin 1. Leave RX6 unconnected.</td></tr>
 <tr><td class="mono">SERIAL3 + I2C</td><td>MG-902 GNSS + compass</td><td class="mono">PROTOCOL=5, GPS1_TYPE=1</td><td>Disable the onboard QMC5883L. Mount the GPS 10–15 cm from 6S wiring and the Pi.</td></tr>
 <tr><td class="mono">SERIAL4</td><td>915 MHz telemetry</td><td class="mono">PROTOCOL=2, BAUD=57</td><td>SiK V3 uses JST-GH 6P, so it needs a GH to SH1.0 adapter. Default 57600.</td></tr>
-<tr><td class="mono">SERIAL5</td><td>TF-Luna</td><td class="mono">PROTOCOL=9, BAUD=115, RNGFND1_TYPE=27</td><td>Docs list 27 (TF-Luna page) and 20 (Benewake serial); both use the same parser. Bench test both.</td></tr>
-<tr><td class="mono">SERIAL6</td><td>ELRS RP3 V2</td><td class="mono">PROTOCOL=23, RSSI_TYPE=3</td><td>CRSF RC. Telemetry rides the separate 915 MHz link.</td></tr>
-<tr><td class="mono">SERIAL7</td><td>ESC telemetry (RX only)</td><td class="mono">PROTOCOL=16</td><td>Pre-wired in the 8-pin ESC harness. Not available for other devices.</td></tr>
+<tr><td class="mono">SERIAL5</td><td>TF-Luna</td><td class="mono">PROTOCOL=9, BAUD=115, RNGFND1_TYPE=20</td><td>20 is Benewake-Serial, as in <code>bonq_fc.param</code>. Rev C had 27 (BenewakeTF03), which ArduPilot's TF-Luna page lists. Check the reading against a tape measure on the bench.</td></tr>
+<tr><td class="mono">SERIAL6</td><td>ELRS RP3 V2</td><td class="mono">PROTOCOL=23, RSSI_TYPE=3, RC_OPTIONS=8224</td><td>CRSF RC. RC_OPTIONS adds bit 13 (ELRS at 420 kbaud) to the default 32. Telemetry rides the separate 915 MHz link.</td></tr>
+<tr><td class="mono">SERIAL7</td><td>ESC telemetry (RX only)</td><td class="mono">PROTOCOL=16</td><td>Pre-wired in the 8-pin ESC harness. Not available for other devices. <span class="chip change">VERIFY</span> <code>bonq_fc.param</code> sets 42 (DisplayPort) here instead; see <a href="#rev-d">Rev D status</a>.</td></tr>
 <tr><td class="mono">SERIAL8</td><td>Onboard Bluetooth</td><td class="mono">—</td><td>Disable for flight to keep 2.4 GHz clear for ELRS.</td></tr>
 <tr><td class="mono">M1–M4</td><td>Motors</td><td class="mono">MOT_PWM_TYPE=6, SERVO_BLH_BDMASK=15</td><td>Timer group 1–4, bidirectional DShot600.</td></tr>
 <tr><td class="mono">M9</td><td>Release servo</td><td class="mono">SERVO9_FUNCTION=28</td><td>Group 9–10, so it can run 50 Hz PWM alongside DShot. Output 5 (group 5–6) also works.</td></tr>
@@ -315,7 +345,7 @@ html{scroll-behavior:smooth}
 <tr><td>6S2P P45B</td><td class="num">860 g</td><td class="num">1,851 g</td><td class="num">61%</td><td class="num">59%</td><td class="num">20.4 min</td><td class="num">~$150+</td><td>Only worthwhile with 8-inch props</td></tr>
 </tbody></table></div>
 <div class="note"><p><strong>Sensitivity.</strong> If the airframe comes in 150 g heavy, the 3300 LiPo drops to 5–9% reserve while the P45B keeps 32–36%. With 150 g extra and pessimistic prop efficiency, only the P45B still lands (16–20%). Frame mass from the ME team is the single biggest lever.</p>
-<p><strong>Li-ion trade.</strong> The P45B is rated 45 A, so set <code>MOT_BAT_CURR_MAX=45</code>. That still leaves about 2× thrust margin with the payload, which is plenty for autonomous flight. Use the Li-ion voltage thresholds in §12; LiPo thresholds would trigger early.</p></div>
+<p><strong>Li-ion trade.</strong> The P45B is rated 45 A, so set <code>MOT_BAT_CURR_MAX=45</code>. That still leaves about 2× thrust margin with the payload, which is plenty for autonomous flight. Use the Li-ion voltage thresholds in §14; LiPo thresholds would trigger early.</p></div>
 
 <h3>ESC margin by motor and prop</h3>
 <div class="tbl"><table>
@@ -325,7 +355,7 @@ html{scroll-behavior:smooth}
 <tr><td>V2808 1300KV / GF8040-3</td><td class="num">61.0 A</td><td class="num"><span class="chip change">1.15×</span></td><td class="num"><span class="chip fix">0.98×</span></td><td class="num"><span class="chip fix">0.90×</span></td><td class="num"><span class="chip fix">0.82×</span></td></tr>
 <tr><td>V2808 1500KV / GF7040-3</td><td class="num">66.1 A</td><td class="num"><span class="chip change">1.06×</span></td><td class="num"><span class="chip fix">0.91×</span></td><td class="num"><span class="chip fix">0.83×</span></td><td class="num"><span class="chip fix">0.76×</span></td></tr>
 </tbody></table></div>
-<p><strong>For the ME team:</strong> stay on 7-inch props with 2807 at 1250–1300KV while AUW is at or below about 1.8 kg. Above 1.8–1.9 kg, move to 8-inch props at 1100–1200KV. Above about 2.0 kg, move to 3110–3115 at around 900KV with 9-inch props. At the full 2,268 g MTOW a 7-inch quad still has about 4.3:1 thrust-to-weight, but it hovers at about 29 A, which is about 7 minutes on a 3300 pack.</p>
+<p><strong>For the ME team:</strong> stay on 7-inch props with 2807 at 1250–1300KV while AUW is at or below about 1.8 kg. Above 1.8–1.9 kg, move to 8-inch props at 1100–1200KV. Above about 2.0 kg, move to 3110–3115 at around 900KV with 9-inch props. At the full 2,268 g MTOW a 7-inch quad still has about 4.3:1 thrust-to-weight uncapped (all four motors at full throttle on a 25 V bench supply; with the P45B's 45 A cap it is below 2:1, see <a href="#rev-d">Rev D status</a>, H3), but it hovers at about 29 A, which is about 7 minutes on a 3300 pack.</p>
 </section>
 
 <section id="radio">
@@ -346,7 +376,7 @@ html{scroll-behavior:smooth}
 <p><strong>Ground transmitter:</strong> RadioMaster Pocket ELRS 2.4 GHz FCC version ($71.50) plus two 18650 cells. Its internal module is 2.4 GHz only.</p>
 <p><strong>EMI (R-27):</strong> disable Pi Wi-Fi and Bluetooth and the FC's Bluetooth in flight, and avoid USB3 devices near the GPS. Mount the ELRS antennas at 90° to each other, outside any carbon. Keep the 915 MHz antenna away from the GPS mast.</p></div>
 <h3>Video transmission</h3>
-<p><strong>Test-only FPV: DJI O4 Air Unit + DJI Goggles N3.</strong> The RFP doesn't require video, so this stays off the flight article and comes off before the flyoff. For manual test flights, a pilot view helps.</p><ul><li><strong>Why the O4:</strong> it plugs straight into the MicoAir743 V2's DJI O3/O4 connector (12 V, GND, TX2, RX2, GND, RX6) and runs from the FC's otherwise unused 12 V BEC. As an FCC-certified digital system it can be flown without a ham license on stock US settings (no power or "FCC hacks"). It also has its own camera, separate from the Pi's CSI vision camera.</li><li><strong>Wiring:</strong> use 12 V, GND, TX2 and RX2. <strong>Leave the RX6 wire unconnected</strong>, because the ELRS receiver already uses UART6. For the OSD set <code>SERIAL2_PROTOCOL=42</code>, <code>OSD_TYPE=5</code>. Stock DJI goggles' ArduPilot OSD support is patchy, so treat the OSD as a bonus; the laptop GCS still has full telemetry.</li><li><strong>Cost:</strong> O4 Air Unit about $109–139, Goggles N3 about $229–271. DJI's US store is out of stock, so buy from FPV retailers. Activate both through the DJI Fly app.</li><li><strong>Caveats:</strong> DJI is on the FCC Covered List, so no new models will be authorized, but already-authorized units can still be sold and used. One retailer reports a batch of O4 units with stabilization/gyro faults, so test it on arrival.</li><li><strong>Cheaper alternative:</strong> analog camera + VTX on the FC's VTX and camera ports (about $40–70 plus about $100 box goggles), with full ArduPilot OSD from the onboard AT7456E. The pilot needs a Technician amateur license.</li></ul>
+<p><strong>Test-only FPV: DJI O4 Air Unit + DJI Goggles N3.</strong> The RFP doesn't require video, so this stays off the flight article and comes off before the flyoff. For manual test flights, a pilot view helps.</p><ul><li><strong>Why the O4:</strong> it plugs straight into the MicoAir743 V2's DJI O3/O4 connector (12 V, GND, TX2, RX2, GND, RX6) and runs from the FC's otherwise unused 12 V BEC. As an FCC-certified digital system it can be flown without a ham license on stock US settings (no power or "FCC hacks"). It also has its own camera, separate from the Pi's CSI vision camera.</li><li><strong>Wiring:</strong> use 12 V, GND, TX2 and RX2. <strong>Leave the RX6 wire unconnected</strong>, because the ELRS receiver already uses UART6. For the OSD set <code>SERIAL2_PROTOCOL=42</code>, <code>OSD_TYPE=5</code> (<code>bonq_fc.param</code> uses SERIAL7 instead; see <a href="#rev-d">Rev D status</a>). Stock DJI goggles' ArduPilot OSD support is patchy, so treat the OSD as a bonus; the laptop GCS still has full telemetry.</li><li><strong>Cost:</strong> O4 Air Unit about $109–139, Goggles N3 about $229–271. DJI's US store is out of stock, so buy from FPV retailers. Activate both through the DJI Fly app.</li><li><strong>Caveats:</strong> DJI is on the FCC Covered List, so no new models will be authorized, but already-authorized units can still be sold and used. One retailer reports a batch of O4 units with stabilization/gyro faults, so test it on arrival.</li><li><strong>Cheaper alternative:</strong> analog camera + VTX on the FC's VTX and camera ports (about $40–70 plus about $100 box goggles), with full ArduPilot OSD from the onboard AT7456E. The pilot needs a Technician amateur license.</li></ul>
 </section>
 
 <section id="sbc">
@@ -433,7 +463,7 @@ html{scroll-behavior:smooth}
 <h2><span class="n">11</span>Purchase links and cost</h2>
 <p class="sub">Phased so software work can start before the ME team freezes the airframe. Prices were read from each store's product data on Oct 12, 2026. Stock wasn't visible for most items, so re-check on the order date. MicoAir ships from overseas, so order from it first.</p>
 
-<p class="phase">Phase 1 · order now (long-lead and software-critical) · about $950</p>
+<p class="phase">Phase 1 · order now (long-lead and software-critical) · about $960, or about $1,330 with the test-only FPV set</p>
 <div class="tbl"><table>
 <thead><tr><th>Item</th><th>Buy</th><th>Pick on the page</th><th class="num">Qty</th><th class="num">Unit</th></tr></thead>
 <tbody>
@@ -498,7 +528,7 @@ html{scroll-behavior:smooth}
 <tr class="total"><td>Flight article</td><td class="num">$668.18</td></tr>
 <tr><td>Margin to the $750 target</td><td class="num">$81.82</td></tr>
 </tbody></table></div>
-<p>Swapping in the Pi 5 2 GB raises the unit to $701. Flying a 3300 LiPo instead of the P45B drops it to $588, at the cost of mission reserve. Rev A's $561 left out the RC receiver, servo BEC, telemetry radio and the Li-ion pack. Ground equipment, dev packs and spares add roughly $870, about $1,544 for the whole program. Confirm with faculty which of these the Dassault hardware funding covers.</p>
+<p>Swapping in the Pi 5 2 GB raises the unit to $701. Flying a 3300 LiPo instead of the P45B drops it to $588, at the cost of mission reserve. Rev A's $561 left out the RC receiver, servo BEC, telemetry radio and the Li-ion pack. Ground equipment, dev packs and spares add roughly $870, about $1,544 for the whole program, not counting the test-only FPV set (about $370). Confirm with faculty which of these the Dassault hardware funding covers.</p>
 </section>
 
 <section id="ndaa">
@@ -610,7 +640,7 @@ html{scroll-behavior:smooth}
 <section id="de">
 <h2><span class="n">13</span>Digital engineering record (DoDI 5000.97)</h2>
 <p class="sub">The RFP runs the capstone on the DoD model-based process in DoDI 5000.97. This section organizes the avionics work the way that instruction asks for. Each requirement traces to a function, components and a verification step; every interface is controlled; each analysis model states its intended use and validation status; and the artifacts exist as data that can be loaded into ENOVIA, the program's authoritative source of truth.</p>
-<div class="note"><p><strong>Exports for ENOVIA</strong> (in <span class="mono">Documents\BONQ_Avionics_Trade_Study\digital_artifacts</span>): <span class="mono">requirements_traceability.csv</span>, <span class="mono">icd.csv</span>, <span class="mono">model_vv_register.csv</span>, <span class="mono">bom_standard.csv</span>, <span class="mono">bom_ndaa_legal_min.csv</span>, <span class="mono">bom_ndaa_strict.csv</span> and <span class="mono">bonq_starter_lipo.param</span>. All of them, and the tables below, are generated from one data script, so the page and the files can't drift apart.</p></div>
+<div class="note"><p><strong>Exports for ENOVIA</strong> (in <span class="mono">digital_artifacts/</span> next to this page): <span class="mono">requirements_traceability.csv</span>, <span class="mono">icd.csv</span>, <span class="mono">model_vv_register.csv</span>, <span class="mono">bom_standard.csv</span>, <span class="mono">bom_ndaa_legal_min.csv</span>, <span class="mono">bom_ndaa_strict.csv</span> and <span class="mono">bonq_starter_lipo.param</span> (the Rev C parameters, superseded by <span class="mono">bonq-autonomy/params/bonq_fc.param</span>). All of them, and the tables below, were generated from one data script. That script isn't in this repository, so from Rev D on the page and the files have to be kept in step by hand.</p></div>
 <h3>Requirements traceability</h3>
 <p class="sub">IDs: REQ = from the Dassault RFP; DR = derived by the team. F-codes: F1 Generate thrust; F2 Stabilize and control attitude; F3 Navigate (GNSS + compass + EKF); F4 Detect and localize the marker; F5 Measure height above ground; F6 Hold and release payload; F7 Command link: arm, mode, takeover; F8 Telemetry and ground control; F9 Contain flight: geofence, failsafes; F10 Supply and distribute power; F11 Log flight data.</p>
 <div class="tbl"><table><thead><tr><th>ID</th><th>Requirement</th><th>Functions</th><th>Components</th><th>Verify by</th><th>Verification artifact</th></tr></thead><tbody><tr><td>REQ-01</td><td>Unit cost under $750 (BOM with sourced receipts at CDR)</td><td>all</td><td>All BOM lines</td><td>Analysis + Inspection</td><td>BOM roll-up §11; receipts in ENOVIA</td></tr><tr><td>REQ-02</td><td>Max takeoff weight 2.27 kg including payload</td><td>F1, F10</td><td>BLDC, PROP, BAT, FRM</td><td>Analysis + Test</td><td>Mass budget M-02; weigh at integration</td></tr><tr><td>REQ-03</td><td>Hand-portable by one person, no transport GSE</td><td>—</td><td>ME / operations</td><td>Inspection</td><td>Airframe review (ME)</td></tr><tr><td>REQ-04</td><td>Carry the 227 g standard payload block</td><td>F1, F6</td><td>BLDC, ESC, SER</td><td>Test</td><td>Prototype 7 hover with payload</td></tr><tr><td>REQ-05</td><td>Release the payload in flight</td><td>F6</td><td>SER, FC (gripper on M9), COM (DO_GRIPPER)</td><td>Test</td><td>Prototype 8 payload release</td></tr><tr><td>REQ-06</td><td>Carry the payload to terminal impact</td><td>F1, F6</td><td>SER (hold), BLDC</td><td>Demonstration</td><td>Flyoff rehearsal</td></tr><tr><td>REQ-07</td><td>Autonomous navigation, 3 km total over a multi-waypoint course</td><td>F2, F3, F11</td><td>FC, GPS, BAT</td><td>Test</td><td>SITL, then flight tests of increasing length</td></tr><tr><td>REQ-08</td><td>Precision payload delivery onto marker, then return to base</td><td>F3, F4, F5, F6</td><td>COM, CAM, RNG, SER, FC</td><td>Test</td><td>Prototypes 3 + 8, full-profile rehearsal</td></tr><tr><td>REQ-09</td><td>One-way terminal impact on the scored ground marker</td><td>F3, F4</td><td>COM, CAM, FC</td><td>Demonstration</td><td>Flyoff rehearsal</td></tr><tr><td>REQ-10</td><td>Fully autonomous from launch; no manual piloting in scored events</td><td>F2, F3, F4</td><td>FC, COM</td><td>Demonstration</td><td>Full-profile rehearsal</td></tr><tr><td>REQ-11</td><td>Find a high-contrast marker within 50–100 m of a given coordinate</td><td>F4</td><td>CAM, COM</td><td>Test</td><td>Prototype 3 camera interpretation, M-03</td></tr><tr><td>REQ-12</td><td>Programmable geofence with RTH or motor kill on breach</td><td>F9</td><td>FC (fence), GPS</td><td>Test</td><td>Low-altitude geofence tests</td></tr><tr><td>REQ-13</td><td>Failsafe on loss of telemetry link</td><td>F8, F9</td><td>TEL, FC (FS_GCS_ENABLE)</td><td>Test</td><td>Bench + flight link-loss test</td></tr><tr><td>REQ-14</td><td>AMA safety requirements at all flight events</td><td>F7, F9</td><td>RX, TX, smoke stopper, LiPo bags</td><td>Inspection</td><td>Pre-flyoff checklist sign-off</td></tr><tr><td>REQ-15</td><td>Arming requires deliberate human action</td><td>F7</td><td>RX, TX (arm switch)</td><td>Demonstration</td><td>Arming switch check</td></tr><tr><td>REQ-16</td><td>FAA Part 107 or recreational rules; no flight over people</td><td>—</td><td>ME / operations</td><td>Inspection</td><td>Operations plan</td></tr><tr><td>REQ-17</td><td>COTS autopilot, ArduPilot-compatible or equivalent</td><td>F2</td><td>FC (ArduCopter 4.7.1)</td><td>Inspection</td><td>Part selection §06</td></tr><tr><td>REQ-18</td><td>Launch with no external infrastructure</td><td>—</td><td>ME / operations</td><td>Demonstration</td><td>VTOL takeoff</td></tr><tr><td>REQ-19</td><td>GPS telemetry log verifies the full flight path</td><td>F11</td><td>FC (dataflash), TEL</td><td>Inspection</td><td>ArduPilot dataflash + telemetry log</td></tr><tr><td>DR-01</td><td>Endurance ≥15 min (team goal)</td><td>F1, F10</td><td>BAT, BLDC, PROP</td><td>Analysis + Test</td><td>M-01; endurance flight</td></tr><tr><td>DR-02</td><td>Landing reserve ≥25% after the payload-delivery profile</td><td>F10</td><td>BAT</td><td>Analysis + Test</td><td>M-01; rehearsal log</td></tr><tr><td>DR-03</td><td>Thrust-to-weight ≥2:1 at MTOW</td><td>F1</td><td>BLDC, PROP, ESC</td><td>Analysis + Test</td><td>M-01; Prototype 4 thrust stand</td></tr><tr><td>DR-04</td><td>ESC continuous rating ≥1.2× motor full-throttle current</td><td>F1</td><td>ESC</td><td>Analysis</td><td>§07 ESC margin table</td></tr><tr><td>DR-05</td><td>Companion computer on its own regulator (FC rail isolated)</td><td>F10</td><td>BEC1, COM</td><td>Inspection</td><td>Power ICD-04</td></tr><tr><td>DR-06</td><td>Component origin to FY20 NDAA §848 (pending sponsor confirmation)</td><td>—</td><td>ME / operations</td><td>Inspection</td><td>§12 compliance matrix</td></tr></tbody></table></div>
@@ -621,16 +651,19 @@ html{scroll-behavior:smooth}
 <div class="tbl"><table><thead><tr><th>ID</th><th>Model</th><th>Intended use</th><th>Key assumptions</th><th>Validation evidence</th><th>Status</th></tr></thead><tbody><tr><td>M-01</td><td>Power / endurance model (power_model.py)</td><td>Battery, motor and ESC sizing at PDR</td><td>Published V2808 / 2807 thrust data; FM·η 0.35; AUW 1.42–1.49 kg; mission flown as 3 km out + 3 km back</td><td>Prototype 4 thrust stand; tethered hover current; endurance flight log</td><td>Not validated. Mission profile conflicts with the RFP (3 km is flown as circuits), so re-run before baselining the battery.</td></tr><tr><td>M-02</td><td>Mass budget</td><td>MTOW compliance (REQ-02), TWR</td><td>Vendor weights; airframe 250 g (ME estimate)</td><td>Weigh each part on arrival, then the integrated aircraft</td><td>Estimate</td></tr><tr><td>M-03</td><td>Camera ground-sampling model</td><td>Search altitude and processing resolution (REQ-11)</td><td>102° H-FOV, 1 m marker, pinhole model</td><td>Prototype 3 at measured altitudes over a real marker</td><td>Analytical</td></tr><tr><td>M-04</td><td>Electrical current budget</td><td>BEC and wiring sizing (DR-05)</td><td>Pi 5 8–10.5 W under vision load; vendor datasheet currents</td><td>Bench power test with the WM150 meter</td><td>Estimate</td></tr><tr><td>M-05</td><td>Cost model (BOM roll-up)</td><td>REQ-01 compliance and scoring</td><td>Retail prices checked Oct 12–16, 2026</td><td>Receipts in ENOVIA at CDR</td><td>Live; re-price at order</td></tr><tr><td>M-06</td><td>RF link margin</td><td>Radio selection, 3 km range</td><td>Free-space loss; vendor sensitivity figures</td><td>Ground range test, then in-flight LQ/RSSI logs</td><td>Analytical</td></tr><tr><td>M-07</td><td>ArduPilot SITL</td><td>Autonomy and GUIDED-mode software development (R-13)</td><td>Default copter dynamics</td><td>Compare SITL tracks against flight logs; tune after AutoTune</td><td>Planned</td></tr></tbody></table></div>
 <h3>Digital artifact index</h3>
 <p class="sub">The artifact types listed in 5000.97 §3.2.b(4), mapped to where each one lives for the avionics subsystem.</p>
-<div class="tbl"><table><thead><tr><th>Artifact (5000.97)</th><th>Where it lives</th><th>Status</th></tr></thead><tbody><tr><td>Design specifications</td><td>§02 decisions review, §06–§10 subsystem trades</td><td>Draft</td></tr><tr><td>Technical drawings / data flows</td><td>§04 power and data flow diagrams</td><td>Draft</td></tr><tr><td>Interface management documents</td><td>ICD below + §05 pinouts · icd.csv</td><td>Draft; verify on arrival</td></tr><tr><td>Analytical results</td><td>§07 power model, §09 camera geometry · model register below</td><td>Unvalidated models</td></tr><tr><td>Bills of material</td><td>§11, §12 · bom_standard.csv, bom_ndaa_*.csv</td><td>Priced Oct 12–16</td></tr><tr><td>Software source code</td><td>bonq_starter_lipo.param; Pi vision + pymavlink repo</td><td>Params drafted; repo to create</td></tr><tr><td>Work breakdown structure</td><td>Not yet created</td><td>Gap: create in 3DDashboard</td></tr><tr><td>Production / build instructions</td><td>§04 &quot;Wiring the taps&quot;, §05 cable cards and bench checklist</td><td>Draft</td></tr><tr><td>Test planning and cases</td><td>Risk deck prototypes 1–8; verification column below</td><td>Prototype 5 needs a rewrite</td></tr><tr><td>Schedules</td><td>Team schedule (outside this document)</td><td>n/a here</td></tr><tr><td>Data flow diagrams</td><td>§04 data flow diagram</td><td>Draft</td></tr></tbody></table></div>
+<div class="tbl"><table><thead><tr><th>Artifact (5000.97)</th><th>Where it lives</th><th>Status</th></tr></thead><tbody><tr><td>Design specifications</td><td>§02 decisions review, §06–§10 subsystem trades</td><td>Draft</td></tr><tr><td>Technical drawings / data flows</td><td>§04 power and data flow diagrams</td><td>Draft</td></tr><tr><td>Interface management documents</td><td>ICD below + §05 pinouts · icd.csv</td><td>Draft; verify on arrival</td></tr><tr><td>Analytical results</td><td>§07 power model, §09 camera geometry · model register below</td><td>Unvalidated models</td></tr><tr><td>Bills of material</td><td>§11, §12 · bom_standard.csv, bom_ndaa_*.csv</td><td>Priced Oct 12–16</td></tr><tr><td>Software source code</td><td>bonq-autonomy (state machine, pymavlink; FC parameters in params/bonq_fc.param) and bonq-vision repos</td><td>In git; params checked against the code by tests</td></tr><tr><td>Work breakdown structure</td><td>Not yet created</td><td>Gap: create in 3DDashboard</td></tr><tr><td>Production / build instructions</td><td>§04 &quot;Wiring the taps&quot;, §05 cable cards and bench checklist</td><td>Draft</td></tr><tr><td>Test planning and cases</td><td>Risk deck prototypes 1–8; verification column below</td><td>Prototype 5 needs a rewrite</td></tr><tr><td>Schedules</td><td>Team schedule (outside this document)</td><td>n/a here</td></tr><tr><td>Data flow diagrams</td><td>§04 data flow diagram</td><td>Draft</td></tr></tbody></table></div>
 <h3>Configuration record</h3>
-<div class="tbl"><table><thead><tr><th>Revision</th><th>Date</th><th>Change</th></tr></thead><tbody><tr><td>Rev A</td><td>2026-10-08</td><td>Preliminary BOM and component options (team draft)</td></tr><tr><td>Rev B</td><td>2026-10-12</td><td>This trade study: decisions review, subsystem trades, power model, purchase links</td></tr><tr><td>Rev B.1</td><td>2026-10-13</td><td>Power and data flow diagrams, connector map, harness pinouts, motor order</td></tr><tr><td>Rev B.2</td><td>2026-10-14</td><td>FC powered through the ESC harness; BEC tap and fuse guidance</td></tr><tr><td>Rev C</td><td>2026-10-16</td><td>Renamed BONQ; NDAA-compliant BOM (§12); DoDI 5000.97 alignment (this section): traceability, ICD, model register, ENOVIA exports</td></tr></tbody></table></div>
+<div class="tbl"><table><thead><tr><th>Revision</th><th>Date</th><th>Change</th></tr></thead><tbody><tr><td>Rev A</td><td>2026-10-08</td><td>Preliminary BOM and component options (team draft)</td></tr><tr><td>Rev B</td><td>2026-10-12</td><td>This trade study: decisions review, subsystem trades, power model, purchase links</td></tr><tr><td>Rev B.1</td><td>2026-10-13</td><td>Power and data flow diagrams, connector map, harness pinouts, motor order</td></tr><tr><td>Rev B.2</td><td>2026-10-14</td><td>FC powered through the ESC harness; BEC tap and fuse guidance</td></tr><tr><td>Rev C</td><td>2026-10-16</td><td>Renamed BONQ; NDAA-compliant BOM (§12); DoDI 5000.97 alignment (this section): traceability, ICD, model register, ENOVIA exports</td></tr>
+<tr><td>Rev D</td><td>2026-11-08</td><td>Audit fixes (AUDIT_2026-11-06 §7): FC parameters synced to bonq-autonomy/params/bonq_fc.param, §07 cross-reference and thrust-to-weight label, §11 Phase 1 total, file paths and footer; open items listed in the Rev D status box at the top</td></tr></tbody></table></div>
 <p><strong>Proposed PDR avionics baseline (AB-1):</strong> the standard build in §11, $668.18 per aircraft. The NDAA variants (§12) are alternates: $1,077.75 legal minimum and $1,551.54 strict. After PDR, put changes through ENOVIA change actions instead of editing this page. Open items before baselining: re-run M-01 for the circuit-based mission profile, get the ME frame mass, and get the sponsor's answer on DR-06 (NDAA).</p>
 </section>
 
 <section id="params">
 <h2><span class="n">14</span>Starter parameters</h2>
-<p class="sub">A starting point for first power-up on ArduCopter 4.7.1 (target <code>MicoAir743v2</code>). Values marked "calibrate" come from bench or flight logs.</p>
-<pre class="code"><span class="c"># Frame and motors</span>
+<p class="sub">A summary of <span class="mono">bonq-autonomy/params/bonq_fc.param</span>, which is now the source of truth for the flight controller (ArduCopter 4.7.1, target <code>MicoAir743v2</code>). Load that file, not this listing; where they differ, the file wins. Values marked "calibrate" come from bench or flight logs. The Rev C starting point is kept in <span class="mono">digital_artifacts/bonq_starter_lipo.param</span>.</p>
+<pre class="code"><span class="c"># Source of truth: bonq-autonomy/params/bonq_fc.param (summary as of 2026-11-08)</span>
+
+<span class="c"># Frame and motors</span>
 FRAME_CLASS        1
 FRAME_TYPE         12          <span class="c"># BetaFlight-X motor order (FPV stack)</span>
 MOT_PWM_TYPE       6           <span class="c"># DShot600</span>
@@ -647,41 +680,58 @@ INS_HNTCH_OPTS     2
 
 <span class="c"># Serial ports</span>
 SERIAL1_PROTOCOL   2   SERIAL1_BAUD 921   <span class="c"># Pi 5, MAVLink2</span>
+BRD_SER1_RTSCTS    0                      <span class="c"># TX/RX/GND only: no flow control</span>
 SERIAL3_PROTOCOL   5                      <span class="c"># GNSS</span>
 SERIAL4_PROTOCOL   2   SERIAL4_BAUD 57    <span class="c"># 915 MHz telemetry (match radio)</span>
 SERIAL5_PROTOCOL   9   SERIAL5_BAUD 115   <span class="c"># TF-Luna</span>
 SERIAL6_PROTOCOL   23                     <span class="c"># ELRS CRSF</span>
-SERIAL7_PROTOCOL   16                     <span class="c"># ESC telemetry</span>
+SERIAL7_PROTOCOL   42                     <span class="c"># DisplayPort in bonq_fc.param; §05 has 16 (ESC telemetry): VERIFY, see Rev D status</span>
+OSD_TYPE           5                      <span class="c"># MSP DisplayPort</span>
 RSSI_TYPE          3
 GPS1_TYPE          1
 
 <span class="c"># Rangefinder</span>
-RNGFND1_TYPE       27          <span class="c"># or 20; bench test</span>
+RNGFND1_TYPE       20          <span class="c"># Benewake-Serial (TF-Luna on a UART); 27 is the TF03</span>
 RNGFND1_MIN        0.2
-RNGFND1_MAX        6
+RNGFND1_MAX        8
 RNGFND1_ORIENT     25          <span class="c"># down</span>
 
-<span class="c"># Battery monitor and limits  (LiPo / P45B Li-ion)</span>
+<span class="c"># Battery monitor and failsafe  (as loaded: 6S 3500 LiPo / for the P45B Li-ion)</span>
+<span class="c"># PACK-DEPENDENT: switch to the second value when the flight pack is final</span>
 BATT_MONITOR       4
 BATT_VOLT_PIN      10
 BATT_CURR_PIN      11
 BATT_VOLT_MULT     21.12       <span class="c"># calibrate</span>
 BATT_AMP_PERVLT    78.4        <span class="c"># calibrate with wattmeter</span>
+BATT_CAPACITY      3500 / 4500
+BATT_ARM_VOLT      23.4        <span class="c"># both packs</span>
 BATT_FS_VOLTSRC    1           <span class="c"># sag-compensated</span>
 BATT_LOW_VOLT      21.0 / 19.2
 BATT_CRT_VOLT      20.4 / 18.0
-BATT_LOW_MAH       30% of pack capacity
+BATT_LOW_MAH       1050 / 1350 <span class="c"># 30% of capacity</span>
+BATT_CRT_MAH       525 / 675   <span class="c"># 15% of capacity</span>
+BATT_FS_LOW_ACT    2           <span class="c"># RTL (default 0 = warning only)</span>
+BATT_FS_CRT_ACT    1           <span class="c"># Land</span>
 MOT_BAT_VOLT_MAX   25.2
 MOT_BAT_VOLT_MIN   19.8 / 18.0
 MOT_BAT_CURR_MAX   90 / 45
 
-<span class="c"># Payload release</span>
+<span class="c"># Payload release (the Pi sends MAV_CMD_DO_GRIPPER)</span>
 GRIP_ENABLE        1
-GRIP_TYPE          1
-SERVO9_FUNCTION    28
-GRIP_GRAB          measured
-GRIP_RELEASE       measured
-GRIP_NEUTRAL       = GRIP_GRAB   <span class="c"># holds at boot</span>
+GRIP_TYPE          1           <span class="c"># servo</span>
+SERVO9_FUNCTION    28          <span class="c"># gripper on output M9</span>
+GRIP_GRAB          1100        <span class="c"># closed; ArduPilot's defaults (1900 / 1100) are backwards for this release</span>
+GRIP_RELEASE       1900        <span class="c"># open</span>
+GRIP_NEUTRAL       1100        <span class="c"># = GRIP_GRAB, holds at boot; confirm the direction on the bench</span>
+
+<span class="c"># RC switches and failsafes</span>
+RC_OPTIONS         8224        <span class="c"># default 32 + bit 13: ELRS at 420 kbaud</span>
+FLTMODE_CH         6           <span class="c"># not 5: ELRS sends ch 5 (AUX1) as 2-position</span>
+FLTMODE1..6        5 5 2 2 6 9 <span class="c"># 3-position switch: low LOITER, middle ALT_HOLD, high LAND</span>
+RC7_OPTION         31          <span class="c"># motor emergency stop (high = stopped)</span>
+FS_THR_ENABLE      1           <span class="c"># RC loss: RTL</span>
+FS_GCS_ENABLE      1           <span class="c"># GCS (SiK) heartbeat loss: RTL (REQ-13)</span>
+<span class="c"># No RC arm switch (RCn_OPTION 153): autonomy arms over MAVLink. Open item, REQ-15.</span>
 
 <span class="c"># Raspberry Pi 5</span>
 <span class="c"># /boot/firmware/config.txt : dtoverlay=uart0-pi5   (then use /dev/ttyAMA0)</span>
@@ -736,7 +786,7 @@ GRIP_NEUTRAL       = GRIP_GRAB   <span class="c"># holds at boot</span>
 
 <section id="sources">
 <h2><span class="n">17</span>Sources</h2>
-<p class="sub">Primary references used by the workstreams. The full per-workstream reports, with every citation and every unverified item, are saved alongside this page in <span class="mono">Documents\BONQ_Avionics_Trade_Study\workstream_reports</span>.</p>
+<p class="sub">Primary references used by the workstreams. The full per-workstream reports, with every citation and every unverified item, are saved alongside this page in <span class="mono">workstream_reports/</span>.</p>
 <ul class="src">
   <li><a href="https://ardupilot.org/copter/docs/common-MicoAir743v2.html">ArduPilot: MicoAir743 V2 board page</a></li>
   <li><a href="https://ardupilot.org/copter/docs/common-MicoAir743.html">ArduPilot: MicoAir743 board page</a></li>
@@ -800,6 +850,6 @@ GRIP_NEUTRAL       = GRIP_GRAB   <span class="c"># holds at boot</span>
 </ul>
 </section>
 
-<footer>Compiled October 12, 2026 from the team's Avionics Decisions, Preliminary BOM rev A, Avionics Trade Study slides, Risk Management deck and Drone Planning Document, plus parallel vendor and documentation research. Prices change quickly, the Pi in particular, so re-check every line on the order date.</footer>
+<footer>Compiled October 12–16, 2026 (Rev B to Rev C) from the team's Avionics Decisions, Preliminary BOM rev A, Avionics Trade Study slides, Risk Management deck and Drone Planning Document, plus parallel vendor and documentation research. Rev D (November 8, 2026) corrected errors from the 2026-11-06 audit and synced the FC parameters; it did not re-check prices. Prices change quickly, the Pi in particular, so re-check every line on the order date.</footer>
 </main>
 </div>

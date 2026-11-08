@@ -1,12 +1,12 @@
 # Red-circle detector: evaluation (mAP, IoU)
 
 Single class `red_circle`, COCO-style metrics, computed by `bonq_vision/evaluate.py` in the
-bonq-vision repo (run commands from the repo root, `C:/BONQ/bonq-vision`). Detector version: commit `79e7cba`.
+bonq-vision repo (run commands from the repo root, `C:/BONQ/bonq-vision`). Detector version: commit `79e7cba`; re-run unchanged on `8acf4e0` (2026-11-07), same numbers.
 
 ```
-bonq-vision eval -m red --data data/real_lid_test --plots ../docs/vision/eval_real     # session 1 held-out
-bonq-vision eval -m red --data data/real_s2       --plots ../docs/vision/eval_real_s2  # session 2
-bonq-vision eval -m red --hfov 102 --data data/synth_eval --plots ../docs/vision/eval  # synthetic
+bonq-vision eval -m red --data data/real_lid_test --plots ../docs/vision/eval_real --json ../docs/vision/eval_real/results.json        # session 1 held-out
+bonq-vision eval -m red --data data/real_s2 --plots ../docs/vision/eval_real_s2 --json ../docs/vision/eval_real_s2/results.json        # session 2
+bonq-vision eval -m red --hfov 102 --data data/synth_eval --plots ../docs/vision/eval --json ../docs/vision/eval/synth_eval_results.json  # synthetic
 ```
 
 ## Headline (confirmed detections, clean views of the target)
@@ -42,7 +42,7 @@ glossy, ~2 cm thick) held by hand indoors. Labelled in YOLO format, every frame 
 |---|---|---|
 | setting | couch, bright window behind | across the room, camera on the floor, warmer light, cluttered shelf + TV |
 | frames | 475 (414 lid, 61 none) | 117 (73 lid, 44 none) |
-| lid size | 50-120 px | 25-100 px (median 56) |
+| lid size (box's longer side) | 49-204 px (median 104) | 26-122 px (median 46) |
 | tags | backlit 22, edge_on 39, underside 2 | edge_on 4, truncated 3, overexposed 1 |
 | used for tuning? | first half yes, **second half held out** | **no** (only its failures were inspected) |
 

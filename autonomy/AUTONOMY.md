@@ -37,8 +37,8 @@ armed underneath.
 stateDiagram-v2
     [*] --> IDLE
     IDLE --> PREFLIGHT: operator Start (mission valid)
-    IDLE --> FAILSAFE: found flying in GUIDED / AUTO (autonomy restarted)
-    IDLE --> PILOT_OVERRIDE: found flying in another mode
+    IDLE --> FAILSAFE: found flying its own flight in GUIDED / AUTO (autonomy restarted)
+    IDLE --> PILOT_OVERRIDE: found flying in another mode, or a ground station's flight
     PREFLIGHT --> IDLE: checks fail (timeout) / abort
     PREFLIGHT --> TAKEOFF: all checks pass
     TAKEOFF --> IDLE: FC refused takeoff, still on the ground (disarmed)
@@ -67,7 +67,7 @@ stateDiagram-v2
 
 | state | what it does | leaves when |
 |---|---|---|
-| IDLE | nothing; disarmed. If the FC reports the aircraft armed and in the air (autonomy restarted mid-flight, or a hand-flown takeoff): GUIDED / AUTO -> FAILSAFE (nobody is steering it), any other mode -> PILOT_OVERRIDE | operator Start, and `mission.problems()` is empty |
+| IDLE | nothing; disarmed. If the FC reports the aircraft armed and in the air (autonomy restarted mid-flight, or a hand-flown takeoff): GUIDED / AUTO and the run marker (`data/autonomy_flying`, written at PREFLIGHT, removed once disarmed on the ground) says autonomy started this flight -> FAILSAFE (nobody is steering it); any other mode, or a flight a ground station started (no marker) -> PILOT_OVERRIDE (watch only) | operator Start, and `mission.problems()` is empty |
 | PREFLIGHT | uploads the geofence (+ sets `FENCE_*`) and the route; payload missions close the release; checks FC link, disarmed, 3D fix + sats, EKF, home set, battery % and resting voltage per cell (`preflight_min_cell_v`), inside fence, payload secured, vision alive and publishing bearings (`f_px` set) | all pass -> TAKEOFF; still failing after `preflight_timeout_s` -> IDLE (reason lists what failed) |
 | TAKEOFF | GUIDED, arm, takeoff to `takeoff_alt_m`. TAKEOFF is not re-sent; an unacknowledged takeoff is confirmed by the climb itself | 90% of altitude; refused and still on the ground after 3 s -> disarm, IDLE; not on the ground but not climbing -> FAILSAFE LAND. Never disarms off the ground |
 | HOVER | holds position | `hover_s` |
@@ -78,7 +78,7 @@ stateDiagram-v2
 | STRIKE | lines up over the target at `strike.approach_alt_m`, then LAND descends onto it (the descent has its own timeout) | disarmed on the ground |
 | RETURN_HOME | RTL (or LAND, `end:`) | disarmed |
 | LAND | operator "Land now": LAND where it is | disarmed |
-| FAILSAFE | commands RTL or LAND until the FC accepts, then never again (an FC / pilot choice afterwards wins). RTL explicitly refused twice -> LAND instead | disarmed |
+| FAILSAFE | commands RTL or LAND until the FC accepts, then never again. RTL explicitly refused twice -> LAND instead. A pilot switch move or FC mode change - even before the FC has accepted - hands over to PILOT_OVERRIDE, which gives the pilot's mode back if a late RTL / LAND lands on it (once, within 6 s, unless the switch moved again) | disarmed; pilot / FC mode change -> PILOT_OVERRIDE |
 | PILOT_OVERRIDE | sends nothing - except once on entry: if our own mode command overwrote the pilot's (or FC's) choice, that mode is put back. Operator Abort / Land still work | disarmed |
 
 **Ground fix of a sighting:** ray through the detection's `bearing_deg`, rotated by the camera
@@ -107,7 +107,8 @@ confirm, never did, and rules the spot out (`rule_out_radius_m`) so search doesn
 While the aircraft is descending on purpose (LAND, the STRIKE descent, RETURN_HOME with
 `end: LAND`) nothing turns that into a climb: a link loss lands, and the battery and fence guards
 leave it alone. Stopping the service mid-flight commands RTL (LAND if descending); if the process
-dies instead, systemd restarts it and IDLE finds the aircraft flying (see the state table).
+dies instead, systemd restarts it and IDLE finds the aircraft flying: its own flight (run marker)
+goes to FAILSAFE, anything else is watched (see the state table).
 
 ## Wiring: Pi 5 <-> flight controller
 
@@ -133,10 +134,10 @@ Values marked PACK-DEPENDENT at its top change with the flight battery. The ones
 |---|---|---|
 | `SERIAL1_PROTOCOL` / `SERIAL1_BAUD` / `BRD_SER1_RTSCTS` | 2 / 921 / 0 | MAVLink 2 to the Pi at 921600 (match `--baud`), no flow control (only TX/RX wired) |
 | `RNGFND1_TYPE` / `RNGFND1_ORIENT` / `RNGFND1_MAX` | 20 / 25 / 8 | TF-Luna on a UART (Benewake-Serial), pointing down -> `DISTANCE_SENSOR`. Autonomy uses it below ~7 m; above that, altitude above home |
-| `GRIP_ENABLE` / `GRIP_TYPE` / `SERVO9_FUNCTION` | 1 / 1 / 28 | payload release = servo gripper on output 9, driven by `DO_GRIPPER` (`payload.method: gripper`). Set `GRIP_GRAB` / `GRIP_RELEASE` on the bench. (`method: servo` needs `SERVO9_FUNCTION` 0 instead: ArduPilot refuses `DO_SET_SERVO` on a gripper output) |
+| `GRIP_ENABLE` / `GRIP_TYPE` / `SERVO9_FUNCTION` | 1 / 1 / 28 | payload release = servo gripper on output 9, driven by `DO_GRIPPER` (`payload.method: gripper`). `GRIP_GRAB` 1100 / `GRIP_RELEASE` 1900 / `GRIP_NEUTRAL` 1100 (closed at boot): ArduPilot's defaults are the reverse and would drop the payload at PREFLIGHT - confirm the direction on the bench. (`method: servo` needs `SERVO9_FUNCTION` 0 instead: ArduPilot refuses `DO_SET_SERVO` on a gripper output) |
 | `BATT_MONITOR` / `BATT_CAPACITY` | 4 / the pack's mAh | battery % is only right with the real capacity; autonomy also checks voltage per cell (`failsafe.cells`) |
 | `BATT_FS_LOW_ACT` / `BATT_FS_CRT_ACT` | 2 (RTL) / 1 (LAND) | the default 0 is warning only - the FC would hover until the pack died |
-| `FLTMODE_CH` / `FLTMODE1..6` | 5 / LOITER, ALT_HOLD, LAND | the pilot's way to take over: autonomy watches that channel and yields on any switch move |
+| `FLTMODE_CH` / `FLTMODE1..6` | 6 / LOITER, ALT_HOLD, LAND | not channel 5: ELRS sends AUX1 as 2-position only in Hybrid / Wide, so the middle (ALT_HOLD) is unreachable there. The pilot's way to take over: autonomy watches that channel and yields on any switch move |
 | `RC7_OPTION` | 31 (motor emergency stop) | kill switch on the transmitter |
 | `RC_OPTIONS` | 8224 (bit 13) | ELRS at 420 kbaud |
 | `FS_THR_ENABLE` / `FS_GCS_ENABLE` | 1 / 1 | RC loss -> RTL; ground-station (SiK) loss -> RTL (REQ-13). The Pi's heartbeat is an onboard computer's, not a GCS's |
@@ -154,7 +155,11 @@ Not needed: stream-rate params (`SRn_*`) - autonomy requests its streams with `S
    example fences pass; `sitl/bonq.parm` mirrors the FC's gripper, battery and mode-switch params.
    This is the real ArduPilot, so it validates mode names, mission upload, fence and arming checks.
    Also kill `bonq-auto` (`kill -9`) mid-mission and start it again: it must take the aircraft to
-   FAILSAFE RTL. (With `sim_vehicle.py` instead: MAVProxy takes port 5760 - connect to its UDP
+   FAILSAFE RTL. `python sitl/scenarios.py` scripts all of this (waypoints, payload, strike, pilot
+   mode switch, restart in flight, a ground-station flight left alone), ~20 min; all six passed on
+   Copter 4.7 on 2026-11-07. SITL flies a 6S-rescaled quad (`sitl/bonq_frame.json`): the stock 3S
+   model on our 6S battery params had double thrust and overshot takeoffs by ~30 m. ArduPilot only
+   arms with the throttle stick low ("Throttle (RC3) is not neutral"). (With `sim_vehicle.py` instead: MAVProxy takes port 5760 - connect to its UDP
    output or tcp:5762, and pass `-l 32.78,-117.07,100,0` so home is inside the example fence.)
 3. **FC on the bench, props off:** wire it, load `params/bonq_fc.param`, `bonq-auto mav`. Expect the
    mode, GPS sats, LiDAR distance (check it against a tape measure), battery % and voltage to update

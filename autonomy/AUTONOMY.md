@@ -68,7 +68,7 @@ stateDiagram-v2
 | state | what it does | leaves when |
 |---|---|---|
 | IDLE | nothing; disarmed. If the FC reports the aircraft armed and in the air (autonomy restarted mid-flight, or a hand-flown takeoff): GUIDED / AUTO and the run marker (`data/autonomy_flying`, written at PREFLIGHT, removed once disarmed on the ground) says autonomy started this flight -> FAILSAFE (nobody is steering it); any other mode, or a flight a ground station started (no marker) -> PILOT_OVERRIDE (watch only) | operator Start, and `mission.problems()` is empty |
-| PREFLIGHT | uploads the geofence (+ sets `FENCE_*`) and the route; payload missions close the release; checks FC link, disarmed, 3D fix + sats, EKF, home set, battery % and resting voltage per cell (`preflight_min_cell_v`), inside fence, payload secured, vision alive and publishing bearings (`f_px` set) | all pass -> TAKEOFF; still failing after `preflight_timeout_s` -> IDLE (reason lists what failed) |
+| PREFLIGHT | uploads the geofence (+ sets `FENCE_*`) and the route; payload missions close the release; checks FC link, disarmed, 3D fix + sats, EKF, home set, battery % (>= `min_battery_pct` + 10, 40 % by default) and resting voltage per cell (`preflight_min_cell_v`), inside fence, payload secured, vision alive and publishing bearings (`f_px` set) | all pass -> TAKEOFF; still failing after `preflight_timeout_s` -> IDLE (reason lists what failed) |
 | TAKEOFF | GUIDED, arm, takeoff to `takeoff_alt_m`. TAKEOFF is not re-sent; an unacknowledged takeoff is confirmed by the climb itself | 90% of altitude; refused and still on the ground after 3 s -> disarm, IDLE; not on the ground but not climbing -> FAILSAFE LAND. Never disarms off the ground |
 | HOVER | holds position | `hover_s` |
 | NAV_WAYPOINTS | AUTO along the route (course, then search centre); ArduPilot navigates | last waypoint reached (MISSION_ITEM_REACHED, or the FC's current item is the last and we are there) |
@@ -78,7 +78,7 @@ stateDiagram-v2
 | STRIKE | lines up over the target at `strike.approach_alt_m`, then LAND descends onto it (the descent has its own timeout) | disarmed on the ground |
 | RETURN_HOME | RTL (or LAND, `end:`) | disarmed |
 | LAND | operator "Land now": LAND where it is | disarmed |
-| FAILSAFE | commands RTL or LAND until the FC accepts, then never again. RTL explicitly refused twice -> LAND instead. A pilot switch move or FC mode change - even before the FC has accepted - hands over to PILOT_OVERRIDE, which gives the pilot's mode back if a late RTL / LAND lands on it (once, within 6 s, unless the switch moved again) | disarmed; pilot / FC mode change -> PILOT_OVERRIDE |
+| FAILSAFE | commands RTL or LAND until the FC accepts, then never again: one attempt per second with a 1 s wait for the ACK (not a blocking 3 x 1.5 s), so the override guard runs between attempts. RTL explicitly refused twice -> LAND instead. A pilot switch move or FC mode change - even before the FC has accepted - hands over to PILOT_OVERRIDE, which gives the pilot's mode back if a late RTL / LAND lands on it (once, within 6 s, unless the switch moved again) | disarmed; pilot / FC mode change -> PILOT_OVERRIDE |
 | PILOT_OVERRIDE | sends nothing - except once on entry: if our own mode command overwrote the pilot's (or FC's) choice, that mode is put back. Operator Abort / Land still work | disarmed |
 
 **Ground fix of a sighting:** ray through the detection's `bearing_deg`, rotated by the camera
@@ -98,7 +98,7 @@ confirm, never did, and rules the spot out (`rule_out_radius_m`) so search doesn
 |---|---|---|
 | operator | Abort / Land on the operator page (also in PILOT_OVERRIDE) | Abort: FAILSAFE RTL. Land: the LAND state. On the ground: cancel preflight |
 | FC link | no FC heartbeat or no position telemetry for `link_timeout_s` | FAILSAFE (`failsafe.action`; LAND while descending); re-sent when the link returns |
-| override | the pilot moved the flight-mode switch (RC_CHANNELS on `FLTMODE_CH`, debounced); a heartbeat showed a mode autonomy didn't command; the FC mode still differs 3 s after our last command; or disarmed mid-air | PILOT_OVERRIDE (stop commanding) / DONE |
+| override | the pilot moved the flight-mode switch (RC_CHANNELS on `FLTMODE_CH`, debounced); a heartbeat showed a mode autonomy didn't command; the FC mode still differs 3 s after the FC accepted our last mode command; or disarmed mid-air | PILOT_OVERRIDE (stop commanding) / DONE |
 | GNSS (R-18) | fix < 3D, sats < max(4, `min_sats` - 3) (preflight wants `min_sats`), raw fix jumped > `max_gps_jump_m` beyond what the reported velocity explains (worst of the last 2 s), EKF bad; malformed fixes are dropped and counted | FAILSAFE `gps_action` (LAND: RTL needs GNSS) |
 | geofence (R-19) | outside the polygon or above `max_alt_m` (our check, separate from ArduPilot's) | FAILSAFE `fence.action` |
 | battery | below `min_battery_pct` (default 30), or below `min_cell_v` per cell for `low_voltage_s` | FAILSAFE `failsafe.action` |
